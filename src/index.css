@@ -30,25 +30,56 @@ body {
 }
 
 /* Au-dessus de l'interface projetée sur l'écran 3D */
-.skip-intro {
+.corner-links {
   position: absolute;
   z-index: 20;
   top: max(14px, env(safe-area-inset-top));
-  right: 14px;
-  padding: 10px 14px;
-  border-radius: 4px;
-  background: rgb(11 42 48 / 0.72);
-  color: #f6f1e4;
-  font-size: 15px;
-  text-decoration: none;
+  right: max(14px, env(safe-area-inset-right));
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgb(246 241 228 / 0.16);
+  border-radius: 999px;
+  background: rgb(11 42 48 / 0.6);
+  backdrop-filter: blur(8px);
 }
 
-.skip-intro:hover {
-  background: #0b2a30;
-  text-decoration: underline;
+.corner-links a {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: rgb(246 241 228 / 0.85);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
-.skip-intro:focus-visible {
-  outline: 3px solid #f7d64a;
-  outline-offset: 2px;
+.corner-links svg {
+  width: 15px;
+  height: 15px;
+}
+
+.corner-links a:hover {
+  background: #f6f1e4;
+  color: #0b2a30;
+}
+
+.corner-links a:focus-visible {
+  outline: 2px solid #f7d64a;
+  outline-offset: 1px;
+}
+
+/* Au doigt, la zone à toucher reste confortable */
+@media (pointer: coarse) {
+  .corner-links a {
+    width: 40px;
+    height: 40px;
+  }
+
+  .corner-links svg {
+    width: 18px;
+    height: 18px;
+  }
 }

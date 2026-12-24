@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useSyncExternalStore, type ReactNode } from 'react'
+import { CornerLinks } from './CornerLinks.tsx'
 import { CvPage } from './cv/CvPage.tsx'
 import { CV_HASH, cv } from './data/cv.ts'
 import { hoverFrame, leaveFrames, toggleFrame, useGaze, type FrameName } from './store/gaze.ts'
@@ -45,9 +46,7 @@ export default function App() {
         </h1>
         {!reading && (
           <>
-            <a className="skip-intro" href={CV_HASH}>
-              Voir le CV sans l’intro
-            </a>
+            <CornerLinks />
             {/* Équivalents au clavier du clic sur les cadres */}
             {FRAMES.map(({ name, label }) => (
               <button

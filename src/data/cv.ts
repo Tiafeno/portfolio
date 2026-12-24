@@ -153,6 +153,11 @@ export const CV_PDF = '/cv-tiafeno-finel.pdf'
 /** Adresse de la version simple, sans 3D. */
 export const CV_HASH = '#cv'
 
+export const SOCIAL = {
+  linkedin: 'https://www.linkedin.com/in/tiafeno-finel-92b49796/',
+  github: 'https://github.com/Tiafeno',
+}
+
 /** Mention exigée par la licence du modèle 3D. */
 export const MODEL_CREDIT = {
   title: 'Macintosh 128K',
