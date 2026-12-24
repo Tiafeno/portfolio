@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
 import { useThree } from '@react-three/fiber'
-import { DoubleSide, MathUtils, Object3D, SplineCurve, Vector2 } from 'three'
+import { DoubleSide, Object3D, SplineCurve, Vector2 } from 'three'
 import { createShadeGlowTexture } from '../lib/textures.ts'
-import { cameraDistance, halfWidthAt, TABLE_Y } from './layout.ts'
+import { lampX, TABLE_Y } from './layout.ts'
 
-const Z = 0
 const BULB_Y = 1.45
 
 /** Profil du pied en céramique, tourné autour de l'axe vertical. */
@@ -21,7 +20,7 @@ const BASE_PROFILE: [number, number][] = [
   [0.02, 0.91],
 ]
 
-/** Lampe mid-century, à moitié hors cadre quelle que soit la largeur de la fenêtre. */
+/** Lampe mid-century. */
 export function Lamp() {
   const aspect = useThree((s) => s.size.width / s.size.height)
   const profile = useMemo(
@@ -31,11 +30,9 @@ export function Lamp() {
   const glow = useMemo(() => createShadeGlowTexture(), [])
   const below = useMemo(() => new Object3D(), [])
   const above = useMemo(() => new Object3D(), [])
-  const frameEdge = halfWidthAt(cameraDistance(aspect) - Z, aspect)
-  const x = -MathUtils.clamp(frameEdge, 1.75, 3.8)
 
   return (
-    <group position={[x, TABLE_Y, Z]}>
+    <group position={[lampX(aspect), TABLE_Y, 0]}>
       <mesh castShadow receiveShadow>
         <latheGeometry args={[profile, 48]} />
         <meshStandardMaterial color="#c2602f" roughness={0.35} />

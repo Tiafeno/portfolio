@@ -1,5 +1,6 @@
 import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
+import { leavePhoto } from '../store/gaze.ts'
 import { lowerQuality, useQuality } from '../store/quality.ts'
 import { useSession } from '../store/session.ts'
 import { FOV } from './layout.ts'
@@ -23,6 +24,9 @@ export default function Experience() {
       dpr={dpr}
       camera={{ position: [0, 0.35, 5], fov: FOV, near: 0.1, far: 40 }}
       data-quality={level}
+      // Coordonnées de la fenêtre : celles des éléments HTML de l'écran fausseraient la visée.
+      eventPrefix="client"
+      onPointerMissed={leavePhoto}
     >
       <Scene />
       {isSettled && (

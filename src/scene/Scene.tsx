@@ -9,6 +9,7 @@ import { DeskPapers } from './DeskPapers.tsx'
 import { Effects } from './Effects.tsx'
 import { Lamp } from './Lamp.tsx'
 import { Lighting } from './Lighting.tsx'
+import { PhotoFrame } from './PhotoFrame.tsx'
 import { Room } from './Room.tsx'
 
 /**
@@ -33,6 +34,7 @@ export function Scene() {
       <Room />
       <Lamp />
       <DeskPapers />
+      <PhotoFrame />
       <CoffeeCup />
       <Computer />
       <StaticShadows />

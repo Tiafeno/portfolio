@@ -8,12 +8,15 @@ import {
   ToneMapping,
   Vignette,
 } from '@react-three/postprocessing'
-import { useThree } from '@react-three/fiber'
-import { ToneMappingMode } from 'postprocessing'
+import { useFrame, useThree } from '@react-three/fiber'
+import { easing } from 'maath'
+import { ToneMappingMode, type DepthOfFieldEffect } from 'postprocessing'
+import { useRef } from 'react'
+import { isPhotoInFocus } from '../store/gaze.ts'
 import { useQuality } from '../store/quality.ts'
-import { SCREEN } from './layout.ts'
+import { photoCenter, SCREEN } from './layout.ts'
 
-/** Mise au point sur l'écran, où que soit la caméra. */
+/** Mise au point sur l'écran, où que soit la caméra, sauf quand on regarde la photo. */
 const FOCUS: [number, number, number] = [0, SCREEN.y, SCREEN.z]
 /** Distance à l'écran, devant ou derrière, à partir de laquelle le flou est maximal. */
 const FOCUS_RANGE = 1.6
@@ -24,6 +27,13 @@ export function Effects() {
   const lens = useQuality((s) => s.lens)
   // Le flou se compte en pixels : il suit la définition pour garder le même aspect partout.
   const pixelHeight = useThree((s) => s.size.height * s.viewport.dpr)
+
+  const dof = useRef<DepthOfFieldEffect>(null)
+  useFrame(({ size }, delta) => {
+    if (!dof.current?.target) return
+    const goal = isPhotoInFocus() ? photoCenter(size.width / size.height) : FOCUS
+    easing.damp3(dof.current.target, goal, 0.2, Math.min(delta, 0.1))
+  })
 
   return (
     // Pas de MSAA : il mélange les couleurs au bord des objets nets, et le flou les étale en
@@ -44,6 +54,7 @@ export function Effects() {
       )}
       {lens ? (
         <DepthOfField
+          ref={dof}
           target={FOCUS}
           focusRange={FOCUS_RANGE}
           bokehScale={(BLUR * pixelHeight) / 720}

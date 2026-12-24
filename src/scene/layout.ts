@@ -1,4 +1,4 @@
-import { MathUtils } from 'three'
+import { MathUtils, Vector3 } from 'three'
 
 /** Dimensions partagées par la scène et la caméra, calées sur le modèle du Macintosh. */
 export const TABLE_Y = -1
@@ -36,3 +36,28 @@ export const readingDistance = (aspect: number) =>
     (SCREEN.height * 1.16) / 2 / HALF_FOV_TAN,
     (SCREEN.width * 1.06) / 2 / (HALF_FOV_TAN * aspect),
   )
+
+/** Lampe, à moitié hors cadre quelle que soit la largeur de la fenêtre. */
+export const lampX = (aspect: number) =>
+  -MathUtils.clamp(halfWidthAt(cameraDistance(aspect), aspect), 1.75, 3.8)
+
+/** Cadre photo : tourné vers le visiteur et un peu penché en arrière. */
+export const PHOTO = {
+  size: 0.64,
+  /** Hauteur du centre au-dessus de la table. */
+  height: 0.41,
+  z: -0.3,
+  yaw: 0.22,
+  tilt: 0.1,
+}
+
+/** À mi-chemin entre le pied de la lampe et l'ordinateur. */
+export function photoCenter(aspect: number) {
+  const lampEdge = lampX(aspect) + 0.35
+  const computerEdge = -0.82
+  return new Vector3((lampEdge + computerEdge) / 2, TABLE_Y + PHOTO.height, PHOTO.z)
+}
+
+/** Distance à laquelle le cadre occupe un peu plus de la moitié de la fenêtre. */
+export const photoDistance = (aspect: number) =>
+  PHOTO.size / 2 / HALF_FOV_TAN / Math.min(0.56, 0.8 * aspect)

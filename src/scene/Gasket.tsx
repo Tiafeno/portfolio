@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { ExtrudeGeometry, Path, Shape } from 'three'
+import { traceRoundedRect } from '../lib/shapes.ts'
 import { SCREEN } from './layout.ts'
 
 const BEVEL = 0.01
@@ -11,20 +12,6 @@ const INSET = 0.011
 const OPENING_RADIUS = 0.11
 /** Partie enfoncée dans le boîtier, invisible. */
 const BURIED = 0.03
-
-function traceRoundedRect(path: Path, width: number, height: number, r: number) {
-  const x = width / 2
-  const y = height / 2
-  path.moveTo(-x + r, -y)
-  path.lineTo(x - r, -y)
-  path.absarc(x - r, -y + r, r, -Math.PI / 2, 0, false)
-  path.lineTo(x, y - r)
-  path.absarc(x - r, y - r, r, 0, Math.PI / 2, false)
-  path.lineTo(-x + r, y)
-  path.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI, false)
-  path.lineTo(-x, -y + r)
-  path.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5, false)
-}
 
 function createGasket() {
   const shape = new Shape()
