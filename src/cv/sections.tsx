@@ -40,15 +40,15 @@ export function Skills() {
 
 export function Experiences() {
   return cv.experiences.map((experience) => (
-    <article key={experience.subject}>
+    <article key={`${experience.role} ${experience.period}`}>
       <h2>{experience.role}</h2>
       <p className="cv-meta">
-        {experience.duration} · {experience.kind}
+        {[experience.company, experience.period, experience.kind].filter(Boolean).join(' · ')}
       </p>
-      <h3>{experience.subject}</h3>
+      {experience.subject && <h3>{experience.subject}</h3>}
       {experience.context && <p>{experience.context}</p>}
-      <Tags items={experience.stack} />
-      <Bullets items={experience.tasks} />
+      {experience.stack.length > 0 && <Tags items={experience.stack} />}
+      {experience.tasks.length > 0 && <Bullets items={experience.tasks} />}
     </article>
   ))
 }
@@ -57,16 +57,20 @@ export function Education() {
   return (
     <>
       <h2>Formation</h2>
-      <h3>{cv.education.school}</h3>
-      <p>{cv.education.detail}</p>
+      {cv.education.map(({ school, detail }) => (
+        <section key={school}>
+          <h3>{school}</h3>
+          <p>{detail}</p>
+        </section>
+      ))}
       <h2>Certifications</h2>
       {cv.certifications.map((certification) => (
         <section key={certification.title}>
           <h3>{certification.title}</h3>
           <p className="cv-meta">
-            {certification.issuer} · {certification.year}
+            {[certification.issuer, certification.year].filter(Boolean).join(' · ')}
           </p>
-          <Bullets items={certification.topics} />
+          {certification.topics.length > 0 && <Bullets items={certification.topics} />}
         </section>
       ))}
     </>

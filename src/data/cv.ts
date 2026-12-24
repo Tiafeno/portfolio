@@ -1,23 +1,27 @@
 export type Experience = {
   role: string
-  subject: string
-  context?: string
-  duration: string
+  company?: string
+  /** Dates, ou durée pour un projet. */
+  period: string
   kind: string
+  subject?: string
+  context?: string
   stack: string[]
   tasks: string[]
 }
 
+type Certification = { issuer: string; title: string; year?: number; topics: string[] }
+
 /** Contenu du CV, source unique du site et du PDF (`npm run cv:pdf`). */
 export const cv = {
   name: 'Tiafeno Finel',
-  title: 'Développeur Python',
-  seniority: '4 ans d’expérience',
+  title: 'Développeur full stack',
+  seniority: 'près de 10 ans d’expérience',
   summary:
-    'Développeur Python confirmé avec une expérience diversifiée dans le développement backend, les scripts d’automatisation et la gestion de projets techniques.',
+    'Développeur full stack et responsable technique, avec près de 10 ans d’expérience en développement backend, architecture système et DevOps. J’ai travaillé pour les ressources humaines, les transports, la logistique, l’e-commerce et sur des projets d’IA.',
   /** Accroche et technologies du premier écran. */
-  tagline: 'Je conçois des API, des automatisations et des systèmes de paiement.',
-  highlights: ['Python', 'Flask', 'Laravel', 'Vue', 'PostgreSQL'],
+  tagline: 'Je conçois des microservices, des API et des solutions d’IA, du code au déploiement.',
+  highlights: ['Laravel', 'Python', 'React', 'Docker', 'Azure'],
   contact: {
     email: 'tiafenofnel@gmail.com',
     phone: '+261327541733',
@@ -28,19 +32,38 @@ export const cv = {
     'Ingénierie informatique et DevOps',
     'Architecture, conception et référence technique',
     'Analyse et conception de modèles de données',
+    'Gestion de projet et méthodes agiles (Scrum, Kanban)',
   ],
   technologies: [
     {
-      label: 'Frameworks et bibliothèques',
+      label: 'Backend',
       items: [
+        'PHP',
+        'Laravel',
+        'Symfony',
+        'Python',
         'Django',
         'Flask',
-        'Laravel',
-        'Vue (Composition API)',
-        'Angular',
         'Asyncio',
-        'Qt',
-        'BeautifulSoup',
+        'Node.js',
+        'NestJS',
+        'Express',
+        'WordPress',
+        'PrestaShop',
+      ],
+    },
+    { label: 'Frontend', items: ['React', 'Next.js', 'Vue', 'Pinia', 'Angular'] },
+    {
+      label: 'DevOps et cloud',
+      items: [
+        'Docker',
+        'Kubernetes',
+        'Microsoft Azure',
+        'Jenkins',
+        'Ansible',
+        'GitHub (CI/CD)',
+        'NGINX',
+        'Grafana',
       ],
     },
     {
@@ -51,70 +74,104 @@ export const cv = {
         'Redis',
         'MongoDB',
         'Cosmos DB',
-        'JSON',
-        'XML DTO',
         'Elasticsearch',
         'Apache Solr',
         'Typesense',
+        'R',
       ],
     },
     {
       label: 'Autres',
       items: [
-        'RabbitMQ',
-        'gRPC',
+        'LLM (OpenAI)',
         'OpenAPI',
+        'gRPC',
+        'RabbitMQ',
         'TypeORM',
         'Prisma',
         'Apache Tika',
+        'LDAP',
+        'Active Directory',
         'Selenium',
+        'BeautifulSoup',
+        'Qt',
+        'JSON',
+        'XML DTO',
+        'Jira',
+        'Confluence',
       ],
     },
   ],
   experiences: [
     {
-      role: 'Lead tech',
+      role: 'Développeur back-end',
+      company: 'INESYS',
+      period: 'Depuis mai 2023',
+      kind: 'Ressources humaines',
+      subject: 'Plateforme de mise en relation entre employeurs et candidats',
+      stack: ['Laravel', 'Symfony', 'React', 'Next.js', 'Azure', 'Docker', 'Kubernetes', 'OpenAI'],
+      tasks: [
+        'Conception, développement et maintenance des microservices de la plateforme.',
+        'Mise en place de pipelines CI/CD automatisés pour les applications front-end et back-end.',
+        'Développement et intégration de solutions d’IA pour enrichir les fonctionnalités de la plateforme.',
+        'Amélioration continue de la qualité du code, correction des anomalies et optimisation des performances.',
+        'Développement et intégration du site web de l’entreprise.',
+        'Évaluation, estimation et cadrage de projets, avec recommandation d’outils et de technologies.',
+        'Participation à la validation des choix techniques de chaque projet.',
+      ],
+    },
+    {
+      role: 'Senior Software Developer',
+      company: 'CPP-SYSTEM',
+      period: 'Oct. 2021 – avril 2023',
+      kind: 'Transports',
       subject: 'Dématérialisation du paiement des transports urbains',
       context:
-        'Un système qui facilite le paiement des transports urbains au moyen d’une carte NFC.',
-      duration: '2 ans',
-      kind: 'Microservices RESTful',
-      stack: ['Python', 'Laravel', 'Vue'],
+        'Un système qui facilite le paiement des transports urbains au moyen d’une carte sans contact.',
+      stack: ['Python', 'Laravel', 'Express', 'Vue', 'Redis', 'Docker'],
       tasks: [
-        'Développement de diverses applications web, y compris un système de back-office.',
-        'Intégration d’un système de recharge depuis les réseaux sociaux, par un simple message sur Facebook Messenger ou WhatsApp.',
-        'Travaux sur des projets impliquant des bases de données (SQL/NoSQL) et des API REST avec Flask.',
-        'Création d’un chatbot permettant de faire une demande de paiement (sécurisée par un OTP), entre autres fonctionnalités.',
-        'Rédaction et création de plusieurs API pour diverses fonctionnalités.',
-        'Développement d’outils et de scripts pour optimiser des processus métiers.',
+        'Direction du développement d’un système de paiement sans contact, basé sur des microservices.',
+        'Intégration de la recharge des cartes depuis les réseaux sociaux, par un simple message sur Messenger ou WhatsApp.',
+        'Création d’un chatbot de demande de paiement, sécurisée par un OTP.',
+        'Connexions API sécurisées avec les banques pour les virements automatiques.',
+        'Suivi en temps réel des transactions et des remboursements clients.',
+        'Développement de plusieurs API REST et d’un back-office.',
         'Traitement par lots de plus de 100 000 lignes chaque fin de semaine, avec un rapport d’usage généré par un script Python.',
       ],
     },
     {
-      role: 'Développeur confirmé',
-      subject: 'Développement d’une API pour une plateforme e-commerce',
+      role: 'Développeur full stack',
+      company: 'Falicrea',
+      period: '2017 – 2022',
+      kind: 'E-commerce et web',
+      subject: 'Plateformes e-commerce, API et sites web',
       context:
-        'Un système de suivi de stock, de paiement en ligne et de rendez-vous en visioconférence avec un gestionnaire de magasin.',
-      duration: '1 an',
-      kind: 'E-commerce',
-      stack: ['Python', 'PHP', 'WebRTC', 'NGINX RTMP'],
+        'Dont une plateforme avec suivi de stock, paiement en ligne et rendez-vous en visioconférence avec un gestionnaire de magasin.',
+      stack: ['Laravel', 'Python', 'NestJS', 'Angular', 'React', 'PrestaShop', 'WordPress', 'WebRTC'],
       tasks: [
-        'Maintenance du code existant sous le framework PrestaShop.',
-        'Intégration d’un système de paiement.',
-        'Rédaction des spécifications techniques des évolutions demandées par le client.',
-        'Livraison hebdomadaire des fonctionnalités validées avec le client.',
-        'Système de visioconférence via WebRTC.',
-        'Supervision des applications avec Grafana.',
-        'Optimisation des requêtes vers la base de données pour améliorer les performances de l’application.',
-        'Mise en place d’une application avec un algorithme de suggestion de produits pendant la visioconférence.',
+        'Conception et développement de plusieurs API REST, de la définition des endpoints à l’intégration des services externes.',
+        'Migration de versions de WordPress et de PrestaShop : analyse d’impact, cœur, thèmes et plugins.',
+        'Intégration d’un système de paiement et de la visioconférence via WebRTC.',
+        'Mise en place d’un algorithme de suggestion de produits pendant la visioconférence.',
+        'Rédaction des spécifications techniques et livraison hebdomadaire des fonctionnalités validées avec le client.',
+        'Optimisation des requêtes vers la base de données et supervision des applications avec Grafana.',
+        'Diagnostic et résolution des bugs, jusqu’à la validation de la stabilité.',
       ],
     },
     {
-      role: 'Développeur confirmé',
+      role: 'Développeur Node.js',
+      company: 'Meet Sally',
+      period: '2017',
+      kind: 'Antananarivo',
+      stack: [],
+      tasks: [],
+    },
+    {
+      role: 'Projet : outil anti-malware',
+      period: '3 mois',
+      kind: 'Sécurité',
       subject:
         'Conception d’un logiciel de détection et de remédiation d’un malware (shortcut virus) sur Windows',
-      duration: '3 mois',
-      kind: 'Sécurité',
       stack: ['Python', 'Qt'],
       tasks: [
         'Détection des malwares sur les périphériques de stockage.',
@@ -124,10 +181,13 @@ export const cv = {
       ],
     },
   ] satisfies Experience[] as Experience[],
-  education: {
-    school: 'Université d’Antananarivo',
-    detail: 'Mathématiques · 2012 · moins de 3 ans',
-  },
+  education: [
+    { school: 'Université d’Antananarivo', detail: 'Mathématiques · 2012 · moins de 3 ans' },
+    {
+      school: 'CNEAGR – Centre National de l’Eau, de l’Assainissement et du Génie Rural',
+      detail: 'Attestation de formation en SIG (QGIS) · 2019',
+    },
+  ],
   certifications: [
     {
       issuer: 'Google',
@@ -139,6 +199,7 @@ export const cv = {
         'Création d’un projet Python',
       ],
     },
+    { issuer: 'Google', title: 'Crash Course on Python', topics: [] },
     {
       issuer: 'HarvardX – Harvard Online',
       title: 'Data Science',
@@ -148,7 +209,7 @@ export const cv = {
         'Opérations en R : tri, manipulation de données avec dplyr et création de graphiques',
       ],
     },
-  ],
+  ] satisfies Certification[] as Certification[],
 }
 
 /** Portrait tramé, un point par pixel (`scripts/build-portrait.py`). */
