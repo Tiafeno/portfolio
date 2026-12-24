@@ -45,7 +45,7 @@ function Sheet({ sheet, level }: { sheet: (typeof SHEETS)[number]; level: number
   return (
     <group position={[at[0], TABLE_Y + 0.004 + level * 0.007, at[1]]} rotation-y={turn}>
       <mesh geometry={geometry} rotation-x={-Math.PI / 2} castShadow receiveShadow>
-        <meshStandardMaterial map={texture} roughness={0.95} side={DoubleSide} />
+        <meshStandardMaterial color="#d6d2ca" map={texture} roughness={0.95} side={DoubleSide} />
       </mesh>
     </group>
   )

@@ -75,3 +75,26 @@ export function createCrtTexture() {
   texture.colorSpace = SRGBColorSpace
   return texture
 }
+
+/** Abat-jour rétroéclairé : dégradé vertical et trame de tissu à peine visible. */
+export function createShadeGlowTexture() {
+  const { canvas, ctx } = makeCanvas(512, 256)
+  const random = seeded(11)
+  const gradient = ctx.createLinearGradient(0, 0, 0, 256)
+  gradient.addColorStop(0, '#8a8a8a')
+  gradient.addColorStop(0.5, '#ffffff')
+  gradient.addColorStop(0.8, '#e2e2e2')
+  gradient.addColorStop(1, '#a0a0a0')
+  ctx.fillStyle = gradient
+  ctx.fillRect(0, 0, 512, 256)
+  for (let x = 0; x < 512; x += 2) {
+    ctx.fillStyle = `rgb(0 0 0 / ${random() * 0.07})`
+    ctx.fillRect(x, 0, 1, 256)
+  }
+
+  const texture = new CanvasTexture(canvas)
+  texture.colorSpace = SRGBColorSpace
+  texture.wrapS = RepeatWrapping
+  texture.repeat.set(3, 1)
+  return texture
+}

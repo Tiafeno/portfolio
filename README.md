@@ -18,3 +18,10 @@ npm run cv:pdf   # régénère le PDF du CV (nécessite Chrome)
 - Mot de passe du sticky note : `src/config.ts`.
 - Version simple du CV, sans 3D : `/#cv`.
 - Modèle 3D : voir `public/models/CREDITS.md` (mention de l'auteur obligatoire).
+
+## Mise en ligne
+
+1. Renseigner `VITE_SITE_URL` dans `.env` : les réseaux sociaux exigent une adresse complète
+   pour l'image d'aperçu (`public/og.jpg`).
+2. `npm run build`, puis publier le dossier `dist/` à la racine du domaine sur un hébergeur
+   statique (Vercel, Netlify…). Aucune règle de redirection n'est nécessaire.

@@ -2,14 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { easing } from 'maath'
-import { PlaneGeometry, type Mesh, type MeshBasicMaterial, type PointLight } from 'three'
+import { PlaneGeometry, type Mesh, type MeshBasicMaterial, type RectAreaLight } from 'three'
 import { prefersReducedMotion } from '../lib/media.ts'
 import { ScreenContent } from '../os/ScreenContent.tsx'
 import { UI_WIDTH } from '../os/uiWidth.ts'
+import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
 import { createCrtTexture } from '../lib/textures.ts'
 import { useSession, type Phase } from '../store/session.ts'
 import { Bezel } from './Bezel.tsx'
 import { isNarrow, SCREEN, TILT } from './layout.ts'
+
+RectAreaLightUniformsLib.init()
 
 /** Luminosité de la dalle pour chaque phase. */
 const GLOW: Record<Phase, number> = {
@@ -19,6 +22,9 @@ const GLOW: Record<Phase, number> = {
   unlocking: 1.3,
   desktop: 0.95,
 }
+
+/** Puissance de la dalle en tant que source de lumière, à pleine luminosité. */
+const SCREEN_LIGHT = 2.6
 
 const BULGE = 0.02
 /** Débord de la dalle derrière le cadre, qui en masque les bords. */
@@ -58,7 +64,7 @@ export function Screen() {
   const crt = useMemo(() => createCrtTexture(), [])
   const raster = useRef<Mesh>(null!)
   const material = useRef<MeshBasicMaterial>(null!)
-  const light = useRef<PointLight>(null!)
+  const light = useRef<RectAreaLight>(null!)
 
   useFrame((state, delta) => {
     const { phase } = useSession.getState()
@@ -66,12 +72,12 @@ export function Screen() {
     // À l'allumage, l'image s'ouvre depuis une ligne horizontale.
     easing.damp(raster.current.scale, 'y', phase === 'off' ? 0.004 : 1, 0.12, dt)
     easing.damp(material.current, 'opacity', GLOW[phase] > 0 ? 1 : 0, 0.05, dt)
-    easing.damp(light.current, 'intensity', GLOW[phase] * 0.9, 0.3, dt)
+    easing.damp(light.current, 'intensity', GLOW[phase] * SCREEN_LIGHT, 0.3, dt)
     // Très léger scintillement, imperceptible hors de la vision périphérique.
     const flicker = prefersReducedMotion()
       ? 1
       : 1 + Math.sin(state.clock.elapsedTime * 37) * 0.012
-    material.current.color.set('#a9cfd8').multiplyScalar(light.current.intensity * flicker)
+    material.current.color.set('#a9cfd8').multiplyScalar((light.current.intensity / SCREEN_LIGHT) * 0.9 * flicker)
   })
 
   return (
@@ -95,13 +101,15 @@ export function Screen() {
           <ScreenContent compact={compact} />
         </Html>
       )}
-      {/* Lueur froide projetée sur la table */}
-      <pointLight
+      {/* La dalle éclaire comme une surface, vers le clavier et la table */}
+      <rectAreaLight
         ref={light}
-        position={[0, -0.1, 0.75]}
+        position-z={0.05}
+        rotation-y={Math.PI}
+        width={SCREEN.width}
+        height={SCREEN.height}
         color="#a8d8e6"
         intensity={0}
-        distance={4}
       />
     </group>
   )

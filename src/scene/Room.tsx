@@ -12,7 +12,7 @@ export function Room() {
       <mesh position={[0, 0, WALL_Z]} receiveShadow>
         <planeGeometry args={[24, 14]} />
         <meshStandardMaterial
-          color="#1583a0"
+          color="#1786a8"
           roughness={0.95}
           bumpMap={plaster}
           bumpScale={0.6}
@@ -22,7 +22,12 @@ export function Room() {
       {/* Table : le plateau passe sous la caméra, son bord n'est jamais visible */}
       <mesh position={[0, TABLE_Y - 0.05, WALL_Z + 7]} receiveShadow>
         <boxGeometry args={[24, 0.1, 14]} />
-        <meshStandardMaterial map={wood} roughness={0.45} />
+        <meshStandardMaterial
+          map={wood}
+          bumpMap={wood}
+          bumpScale={0.8}
+          roughness={0.42}
+        />
       </mesh>
     </>
   )

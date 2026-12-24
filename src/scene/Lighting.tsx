@@ -1,39 +1,83 @@
 import { Environment, Lightformer } from '@react-three/drei'
 
+/**
+ * Lumière douce venant de la pièce, derrière le visiteur à gauche. Une source étendue est
+ * approchée par quatre projecteurs : l'ombre est nette au contact de l'objet et s'adoucit
+ * en s'éloignant. Les ombres étant figées, leur nombre ne coûte qu'au premier calcul.
+ */
+const ROOM_LIGHT = {
+  intensity: 58,
+  points: [
+    [-3.9, 2.0, 3.7],
+    [-3.0, 1.75, 4.4],
+    [-3.6, 2.75, 4.1],
+    [-2.7, 2.5, 4.7],
+  ] as [number, number, number][],
+}
+
 /** Éclairage d'appoint : la lampe et l'écran portent leurs propres sources. */
 export function Lighting() {
   return (
     <>
-      <ambientLight color="#fff0e0" intensity={1.1} />
+      {ROOM_LIGHT.points.map((position) => (
+        <spotLight
+          key={position.join()}
+          position={position}
+          angle={0.6}
+          penumbra={1}
+          color="#ffecd8"
+          intensity={ROOM_LIGHT.intensity / ROOM_LIGHT.points.length}
+          castShadow
+          shadow-mapSize={[1024, 1024]}
+          shadow-camera-near={1}
+          shadow-camera-far={14}
+          shadow-bias={-0.0004}
+          shadow-normalBias={0.015}
+          shadow-radius={5}
+        />
+      ))}
 
-      {/* Prolonge la lampe vers l'avant, pour que la façade ne reste pas dans l'ombre */}
-      <spotLight
-        position={[-3.4, 2, 4]}
-        angle={0.55}
-        penumbra={1}
-        color="#ffd9b3"
-        intensity={60}
-        castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-bias={-0.0005}
-        shadow-normalBias={0.02}
-        shadow-radius={5}
-      />
-
-      {/* Reflets générés sur place : aucun fichier HDR à télécharger */}
-      <Environment resolution={64} frames={1} environmentIntensity={0.5}>
+      {/* Lumière renvoyée par la pièce : elle vient de partout, mais pas à égalité */}
+      <Environment resolution={128} frames={1} environmentIntensity={1.05}>
+        <color attach="background" args={['#1b1a1a']} />
+        {/* Plafond éclairé par la lampe */}
         <Lightformer
-          color="#ffbf80"
-          intensity={3}
-          position={[-4, 2, 2]}
-          scale={[2, 3]}
+          color="#ffe6cb"
+          intensity={1.5}
+          position={[-2, 5, 0]}
+          scale={[9, 8]}
           target={[0, 0, 0]}
         />
+        {/* Abat-jour, vu dans les reflets */}
         <Lightformer
-          color="#7fb8c4"
-          intensity={0.6}
-          position={[4, 3, 3]}
-          scale={[3, 3]}
+          color="#ffbd80"
+          intensity={5}
+          position={[-4, 1, 0.5]}
+          scale={[1.4, 1.2]}
+          target={[0, 0, 0]}
+        />
+        {/* Fond de la pièce, derrière le visiteur */}
+        <Lightformer
+          color="#fff0e0"
+          intensity={0.9}
+          position={[-1, 1.5, 7]}
+          scale={[9, 4]}
+          target={[0, 0, 0]}
+        />
+        {/* Jour froid et lointain, à droite */}
+        <Lightformer
+          color="#8fc4d6"
+          intensity={0.9}
+          position={[6, 2, 3]}
+          scale={[4, 4]}
+          target={[0, 0, 0]}
+        />
+        {/* Table, qui renvoie une teinte chaude par-dessous */}
+        <Lightformer
+          color="#94694c"
+          intensity={0.5}
+          position={[0, -3, 1]}
+          scale={[10, 8]}
           target={[0, 0, 0]}
         />
       </Environment>
