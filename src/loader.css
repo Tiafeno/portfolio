@@ -1,0 +1,168 @@
+.loader {
+  --loaded: 0;
+  position: absolute;
+  z-index: 15;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #14170f;
+  color: #f6f1e4;
+  text-align: center;
+  transition: opacity 0.7s 0.15s ease;
+}
+
+.loader--done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader p {
+  position: relative;
+  margin: 0;
+}
+
+/* Lumière de la lampe, qui monte avec le chargement */
+.loader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 42%,
+    rgb(214 146 66 / 0.5),
+    rgb(98 104 62 / 0.38) 45%,
+    transparent 100%
+  );
+  opacity: calc(0.25 + 0.75 * var(--loaded));
+  transition: opacity 0.6s ease-out;
+}
+
+.loader-mac {
+  position: relative;
+  box-sizing: border-box;
+  width: 132px;
+  height: 158px;
+  padding: 14px 14px 0;
+  border-radius: 10px 10px 6px 6px;
+  background: linear-gradient(160deg, #d9ccb0, #b3a384);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -8px 0 rgb(60 45 25 / 0.18),
+    0 22px 40px rgb(0 0 0 / 0.5);
+}
+
+.loader-screen {
+  display: grid;
+  place-items: center;
+  height: 82px;
+  border-radius: 9px;
+  background:
+    repeating-linear-gradient(rgb(0 20 25 / 0.16) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 50% 40%, #2b8794, #0f4a55);
+  box-shadow:
+    inset 0 0 14px rgb(0 0 0 / 0.55),
+    0 0 0 3px #8f8268,
+    0 0 26px rgb(76 180 195 / 0.35);
+  color: #f6f1e4;
+  font: 700 24px/1 ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  text-shadow: 0 0 10px rgb(190 240 245 / 0.7);
+}
+
+.loader-slot {
+  width: 46px;
+  height: 4px;
+  margin: 24px 4px 0 auto;
+  border-radius: 1px;
+  background: #3a3226;
+}
+
+.loader .loader-name {
+  margin-top: 30px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.loader-bar {
+  position: relative;
+  box-sizing: border-box;
+  width: min(260px, 70vw);
+  height: 12px;
+  margin: 18px 0 14px;
+  padding: 2px;
+  border: 1px solid rgb(246 241 228 / 0.4);
+  border-radius: 3px;
+}
+
+.loader-bar span {
+  position: relative;
+  display: block;
+  width: calc(100% * var(--loaded));
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1px;
+  background: #e0a24c;
+  transition: width 0.4s ease-out;
+}
+
+/* Reflet : montre que la page vit, même quand rien n'arrive */
+.loader-bar span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 244 214 / 0.75), transparent);
+  animation: loader-shine 1.6s ease-in-out infinite;
+}
+
+@keyframes loader-shine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.loader-step {
+  color: rgb(246 241 228 / 0.85);
+  font-size: 15px;
+}
+
+/* Place réservée : l'ensemble ne bouge pas quand le message arrive */
+.loader-slow {
+  box-sizing: border-box;
+  min-height: 72px;
+  padding: 22px 20px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.loader-slow a {
+  color: #f7d64a;
+  text-underline-offset: 3px;
+}
+
+.loader-slow a:focus-visible {
+  outline: 2px solid #f7d64a;
+  outline-offset: 3px;
+}
+
+@media (max-height: 420px) {
+  .loader-mac {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader,
+  .loader::before,
+  .loader-bar span {
+    transition: none;
+  }
+
+  .loader-bar span::after {
+    animation: none;
+    opacity: 0;
+  }
+}

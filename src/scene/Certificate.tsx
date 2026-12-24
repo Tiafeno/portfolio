@@ -1,12 +1,11 @@
-import { useTexture } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { Color } from 'three'
+import { assetUrl, CERTIFICATE_IMAGE } from '../store/loading.ts'
 import { FrameHotspot } from './FrameHotspot.tsx'
 import { CERTIFICATE, frameView } from './layout.ts'
 import { PictureLight } from './PictureLight.tsx'
 import { PictureFrame } from './PictureFrame.tsx'
 
-const SRC = '/certificat-harvardx.jpg'
 const TINT = new Color(0.8, 0.8, 0.8)
 const CLOSE_UP_TINT = new Color(1.15, 1.2, 1.3)
 
@@ -19,7 +18,7 @@ export function Certificate() {
     <group position={frameView('certificate', aspect).center}>
       <PictureFrame
         name="certificate"
-        src={SRC}
+        src={assetUrl(CERTIFICATE_IMAGE)}
         width={width}
         height={height}
         mat={mat}
@@ -32,5 +31,3 @@ export function Certificate() {
     </group>
   )
 }
-
-useTexture.preload(SRC)

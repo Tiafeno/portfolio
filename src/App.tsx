@@ -2,10 +2,12 @@ import { Component, lazy, Suspense, useSyncExternalStore, type ReactNode } from 
 import { CornerLinks } from './CornerLinks.tsx'
 import { CvPage } from './cv/CvPage.tsx'
 import { CV_HASH, cv } from './data/cv.ts'
+import { Loader } from './Loader.tsx'
 import { hoverFrame, leaveFrames, toggleFrame, useGaze, type FrameName } from './store/gaze.ts'
+import { loadScene } from './store/loading.ts'
 import { useSession } from './store/session.ts'
 
-const Experience = lazy(() => import('./scene/Experience.tsx'))
+const Experience = lazy(() => loadScene(() => import('./scene/Experience.tsx')))
 
 const FRAMES: { name: FrameName; label: string }[] = [
   { name: 'photo', label: `Regarder la photo de ${cv.name}` },
@@ -63,15 +65,10 @@ export default function App() {
             ))}
           </>
         )}
-        <Suspense
-          fallback={
-            <p className="loading" role="status">
-              Chargement…
-            </p>
-          }
-        >
+        <Suspense fallback={null}>
           <Experience />
         </Suspense>
+        <Loader />
       </main>
     </FallbackToCv>
   )

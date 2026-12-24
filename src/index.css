@@ -20,15 +20,6 @@ body {
   white-space: nowrap;
 }
 
-.loading {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  color: #f6f1e4;
-}
-
 /* Au-dessus de l'interface projetée sur l'écran 3D */
 .corner-links {
   position: absolute;

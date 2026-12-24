@@ -1,12 +1,12 @@
-import { RoundedBox, useTexture } from '@react-three/drei'
+import { RoundedBox } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { Color } from 'three'
+import { assetUrl, PHOTO_IMAGE } from '../store/loading.ts'
 import { FrameHotspot } from './FrameHotspot.tsx'
 import { frameView, PHOTO, TABLE_Y } from './layout.ts'
 import { BRASS, WALNUT } from './materials.ts'
 import { PictureFrame } from './PictureFrame.tsx'
 
-const SRC = '/photo.jpg'
 const TINT = new Color(1.35, 1.35, 1.4)
 
 const POST_X = PHOTO.size / 2 + 0.03
@@ -55,7 +55,7 @@ export function PhotoFrame() {
       <group position-y={PHOTO.height} rotation-x={-PHOTO.tilt}>
         <PictureFrame
           name="photo"
-          src={SRC}
+          src={assetUrl(PHOTO_IMAGE)}
           width={PHOTO.size}
           height={PHOTO.size}
           mat={0.045}
@@ -72,5 +72,3 @@ export function PhotoFrame() {
     </group>
   )
 }
-
-useTexture.preload(SRC)

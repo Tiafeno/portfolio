@@ -1,13 +1,12 @@
 import { useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { Euler, Group, Matrix4, Mesh, MeshStandardMaterial, Quaternion, Vector3, type Object3D } from 'three'
+import { assetUrl, MODEL } from '../store/loading.ts'
 import { COMPUTER_Z, SCREEN, TABLE_Y, TILT } from './layout.ts'
 import { Screen } from './Screen.tsx'
 import { Stickers } from './Stickers.tsx'
 import { StickyNote } from './StickyNote.tsx'
 
-/** « Macintosh 128K » par Connor Wassall, CC BY 4.0 : voir public/models/CREDITS.md. */
-const MODEL = '/models/macintosh-128k.glb'
 /** Amène le modèle à 2 unités de haut. */
 const SCALE = 2.0608
 
@@ -46,7 +45,7 @@ function prepareModel(source: Object3D) {
 }
 
 export function Computer() {
-  const { scene } = useGLTF(MODEL, false)
+  const { scene } = useGLTF(assetUrl(MODEL), false)
   const { model, glass } = useMemo(() => prepareModel(scene), [scene])
 
   return (
@@ -58,5 +57,3 @@ export function Computer() {
     </group>
   )
 }
-
-useGLTF.preload(MODEL, false)

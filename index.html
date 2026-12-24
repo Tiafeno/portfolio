@@ -25,11 +25,33 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b3a44" />
+    <link rel="stylesheet" href="/src/loader.css" />
     <title>Tiafeno Finel — Développeur Python</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Début de src/Loader.tsx, visible avant l'arrivée du code. React le remplace. -->
+      <div class="loader" id="loader">
+        <div class="loader-mac" aria-hidden="true">
+          <div class="loader-screen">0%</div>
+          <div class="loader-slot"></div>
+        </div>
+        <p class="loader-name">Tiafeno Finel</p>
+        <div class="loader-bar"><span></span></div>
+        <p class="loader-step">Livraison de l’ordinateur…</p>
+        <p class="loader-slow"></p>
+      </div>
+    </div>
+    <script>
+      // La version simple du CV s'affiche sans la 3D.
+      if (location.hash === '#cv') document.getElementById('loader').remove()
+    </script>
     <noscript>
+      <style>
+        #loader {
+          display: none;
+        }
+      </style>
       <p style="color: #fff">
         Tiafeno Finel, développeur Python.
         <a style="color: #fff" href="/cv-tiafeno-finel.pdf">Télécharger le CV (PDF)</a>
