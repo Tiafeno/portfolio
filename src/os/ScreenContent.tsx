@@ -13,7 +13,11 @@ import './os.css'
 export function ScreenContent({ compact }: { compact: boolean }) {
   const phase = useSession((s) => s.phase)
 
-  const looksAtFrame = useGaze((s) => Boolean(s.hovered ?? s.zoomed)) && phase !== 'desktop'
+  const looksAtFrame = useGaze((s) => {
+    const target = s.zoomed ?? s.hovered
+    // Le sticky note est collé près de la dalle : elle reste nette quand on le lit.
+    return target !== null && target !== 'note'
+  }) && phase !== 'desktop'
   // Le flou de la 3D n'atteint pas ce HTML : on l'imite quand un cadre est au point.
   const blurred = useQuality((s) => s.lens) && looksAtFrame
 

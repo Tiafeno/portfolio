@@ -59,6 +59,18 @@ export const PHOTO = {
 /** Certificat accroché au mur ; ses proportions suivent celles de l'image. */
 export const CERTIFICATE = { width: 1.25, height: 0.745, mat: 0.04 }
 
+/** Papier du mot de passe ; `roll` le colle un peu de travers. */
+export const NOTE = { size: 0.28, roll: -0.07 }
+
+/**
+ * Collé sur le bord droit de l'ordinateur, dont il dépasse un peu.
+ * Sur une fenêtre étroite, il reste sur la façade pour ne pas sortir du cadre.
+ */
+function noteCenter(aspect: number) {
+  const y = -0.55
+  return new Vector3(isNarrow(aspect) ? 0.56 : 0.73, y, faceZ(y) + 0.024)
+}
+
 /** À mi-chemin entre le pied de la lampe et l'ordinateur. */
 function photoCenter(aspect: number) {
   const lampEdge = lampX(aspect) + 0.35
@@ -89,7 +101,7 @@ const fitDistance = (
   Math.max(height / share.height, width / (share.width * aspect)) / 2 / HALF_FOV_TAN
 
 /**
- * Centre et orientation d'un cadre, et distance d'où le regarder de près. `lift` remonte le
+ * Centre et orientation d'un cadre ou du sticky note, et distance d'où le regarder de près. `lift` remonte le
  * regard, pour garder l'applique du certificat dans l'image.
  */
 export function frameView(name: FrameName, aspect: number) {
@@ -100,6 +112,16 @@ export function frameView(name: FrameName, aspect: number) {
       tilt: PHOTO.tilt,
       lift: 0,
       distance: fitDistance(aspect, [PHOTO.size, PHOTO.size], { width: 0.8, height: 0.56 }),
+    }
+  if (name === 'note')
+    return {
+      center: noteCenter(aspect),
+      yaw: 0,
+      // Un peu plus haut que la façade : le papier se décolle vers le haut.
+      tilt: TILT + 0.1,
+      lift: 0,
+      // Léger zoom : l'ordinateur reste visible autour.
+      distance: fitDistance(aspect, [NOTE.size, NOTE.size], { width: 0.45, height: 0.24 }),
     }
   return {
     center: certificateCenter(aspect),

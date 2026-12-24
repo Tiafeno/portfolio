@@ -16,7 +16,7 @@ type FrameHotspotProps = ThreeElements['mesh'] & {
 }
 
 /**
- * Zone sensible d'un cadre. Le survol y fait la mise au point ; un clic s'en approche, le
+ * Zone sensible d'un cadre ou du sticky note. Le survol y fait la mise au point ; un clic s'en approche, le
  * suivant, n'importe où, revient à la vue d'ensemble.
  */
 export function FrameHotspot({ name, size, ...props }: FrameHotspotProps) {

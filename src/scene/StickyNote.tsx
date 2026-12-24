@@ -4,9 +4,10 @@ import { useThree } from '@react-three/fiber'
 import handwriting from '@fontsource/caveat/files/caveat-latin-700-normal.woff?url'
 import { DoubleSide, MathUtils, PlaneGeometry } from 'three'
 import { PASSWORD } from '../config.ts'
-import { faceZ, isNarrow, TILT } from './layout.ts'
+import { FrameHotspot } from './FrameHotspot.tsx'
+import { frameView, NOTE, TILT } from './layout.ts'
 
-const SIZE = 0.28
+const SIZE = NOTE.size
 const CURL = 0.055
 
 /** Écrit en biais, en montant : six caractères tiennent ainsi dans la largeur du papier. */
@@ -46,17 +47,13 @@ function Line({ y, size, tilt = 0.03, children }: LineProps) {
   )
 }
 
-/**
- * Collé sur le bord droit de l'ordinateur, dont il dépasse un peu.
- * Sur une fenêtre étroite, il reste sur la façade pour ne pas sortir du cadre.
- */
+/** Mot de passe écrit sur un papier jaune : un clic s'en approche pour le lire. */
 export function StickyNote() {
-  const narrow = useThree((s) => isNarrow(s.size.width / s.size.height))
-  const [x, y] = narrow ? [0.56, -0.55] : [0.73, -0.55]
+  const aspect = useThree((s) => s.size.width / s.size.height)
   const paper = useMemo(() => createCurledPaper(), [])
 
   return (
-    <group position={[x, y, faceZ(y) + 0.024]} rotation={[-TILT, 0, -0.07]}>
+    <group position={frameView('note', aspect).center} rotation={[-TILT, 0, NOTE.roll]}>
       <mesh geometry={paper} castShadow receiveShadow>
         <meshStandardMaterial color="#e6cf72" roughness={0.9} side={DoubleSide} />
       </mesh>
@@ -68,6 +65,7 @@ export function StickyNote() {
           {PASSWORD}
         </Line>
       </Suspense>
+      <FrameHotspot name="note" size={[SIZE, SIZE, CURL * 2]} position-z={CURL / 2} />
     </group>
   )
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { cv } from '../data/cv.ts'
 import { isTouch, prefersReducedMotion } from '../lib/media.ts'
+import { leaveFrames } from '../store/gaze.ts'
 import { useSession } from '../store/session.ts'
 
 const HINT_AFTER = 2
@@ -21,7 +22,11 @@ export function Login() {
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    if (submitPassword(password)) return
+    if (submitPassword(password)) {
+      // On a pu taper le mot de passe sans quitter le sticky note des yeux.
+      leaveFrames()
+      return
+    }
     setPassword('')
     input.current?.focus({ preventScroll: true })
     if (!prefersReducedMotion()) {

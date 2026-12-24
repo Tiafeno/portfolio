@@ -16,7 +16,7 @@ import {
   TILT,
 } from './layout.ts'
 
-const FRAMES: FrameName[] = ['photo', 'certificate']
+const FRAMES: FrameName[] = ['photo', 'certificate', 'note']
 const MAX_YAW = MathUtils.degToRad(6)
 const MAX_PITCH = MathUtils.degToRad(3)
 /** Part du mouvement conservée pendant la lecture du CV. */
@@ -47,7 +47,7 @@ function yawLimit(distance: number, aspect: number) {
  */
 export function CameraRig() {
   const pointer = useRef({ x: 0, y: 0 })
-  const head = useRef({ x: 0, y: 0, focus: 0, photo: 0, certificate: 0 })
+  const head = useRef({ x: 0, y: 0, focus: 0, photo: 0, certificate: 0, note: 0 })
 
   useEffect(() => {
     // Écoute la fenêtre plutôt que le canvas : l'interface HTML de l'écran
@@ -86,8 +86,8 @@ export function CameraRig() {
     }
 
     // Une fois connecté, on se penche face à la dalle et la tête bouge moins.
-    const { focus, photo, certificate } = head.current
-    const motion = MathUtils.lerp(1, READING_MOTION, Math.max(focus, photo, certificate))
+    const { focus, photo, certificate, note } = head.current
+    const motion = MathUtils.lerp(1, READING_MOTION, Math.max(focus, photo, certificate, note))
     const x = head.current.x * motion
     const y = head.current.y * motion
     const reading = readingDistance(aspect)
@@ -105,7 +105,7 @@ export function CameraRig() {
       'YXZ',
     )
 
-    // Un clic sur un cadre : on s'en approche, face à lui.
+    // Un clic sur un cadre ou sur le sticky note : on s'en approche, face à lui.
     for (const name of FRAMES) {
       const share = head.current[name]
       const view = frameView(name, aspect)

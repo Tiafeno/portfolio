@@ -29,6 +29,10 @@ export default function Experience() {
         // Coordonnées de la fenêtre : celles des éléments HTML de l'écran fausseraient la visée.
         eventPrefix="client"
         onPointerMissed={leaveFrames}
+        // Un clic dans la scène laisse le curseur dans le champ du mot de passe.
+        onMouseDown={(event) => {
+          if (event.target instanceof HTMLCanvasElement) event.preventDefault()
+        }}
       >
         <Scene />
         {isSettled && (

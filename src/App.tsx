@@ -12,6 +12,7 @@ const Experience = lazy(() => loadScene(() => import('./scene/Experience.tsx')))
 const FRAMES: { name: FrameName; label: string }[] = [
   { name: 'photo', label: `Regarder la photo de ${cv.name}` },
   { name: 'certificate', label: 'Regarder le certificat HarvardX' },
+  { name: 'note', label: 'Regarder le papier du mot de passe' },
 ]
 
 function subscribeToHash(onChange: () => void) {

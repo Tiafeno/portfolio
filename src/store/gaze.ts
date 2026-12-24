@@ -1,8 +1,8 @@
 import { create } from 'zustand'
 import { useSession } from './session.ts'
 
-/** Cadres que l'on peut regarder de près. */
-export type FrameName = 'photo' | 'certificate'
+/** Ce que l'on peut regarder de près : les deux cadres et le sticky note du mot de passe. */
+export type FrameName = 'photo' | 'certificate' | 'note'
 
 type Gaze = { hovered: FrameName | null; zoomed: FrameName | null }
 
