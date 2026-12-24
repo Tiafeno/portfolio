@@ -3,6 +3,7 @@ import { useGLTF } from '@react-three/drei'
 import { Euler, Group, Matrix4, Mesh, MeshStandardMaterial, Quaternion, Vector3, type Object3D } from 'three'
 import { COMPUTER_Z, SCREEN, TABLE_Y, TILT } from './layout.ts'
 import { Screen } from './Screen.tsx'
+import { Stickers } from './Stickers.tsx'
 import { StickyNote } from './StickyNote.tsx'
 
 /** « Macintosh 128K » par Connor Wassall, CC BY 4.0 : voir public/models/CREDITS.md. */
@@ -52,6 +53,7 @@ export function Computer() {
     <group>
       <primitive object={model} />
       <Screen glass={glass} />
+      <Stickers />
       <StickyNote />
     </group>
   )
