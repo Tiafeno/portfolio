@@ -22,7 +22,7 @@ echo "PORT=3000" >> .env.local  # à chaque lancement, sur cette machine seuleme
 `three` est fixé en 0.187 : `postprocessing` n'accepte pas encore la 0.188.
 
 - Contenu du CV : `src/data/cv.ts` (relancer `npm run cv:pdf` après une modification).
-- Mot de passe du sticky note : `src/config.ts`.
+- Mot de passe du sticky note, tiré au sort à chaque visite : `src/config.ts`.
 - Version simple du CV, sans 3D : `/#cv`.
 - Modèle 3D : voir `public/models/CREDITS.md` (mention de l'auteur obligatoire).
 

@@ -2,12 +2,16 @@ import { Suspense, useMemo } from 'react'
 import { Text } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import handwriting from '@fontsource/caveat/files/caveat-latin-700-normal.woff?url'
-import { DoubleSide, PlaneGeometry } from 'three'
+import { DoubleSide, MathUtils, PlaneGeometry } from 'three'
 import { PASSWORD } from '../config.ts'
 import { faceZ, isNarrow, TILT } from './layout.ts'
 
 const SIZE = 0.28
 const CURL = 0.055
+
+/** Écrit en biais, en montant : huit caractères tiennent ainsi dans la largeur du papier. */
+const PASSWORD_TILT = MathUtils.degToRad(30)
+const PASSWORD_SIZE = SIZE * 0.225
 
 /** Décollement du papier : nul en haut (bande adhésive), maximal en bas. */
 const curlAt = (y: number) => CURL * Math.pow(0.5 - y / SIZE, 3)
@@ -23,7 +27,9 @@ function createCurledPaper() {
   return geometry
 }
 
-function Line({ y, size, children }: { y: number; size: number; children: string }) {
+type LineProps = { y: number; size: number; tilt?: number; children: string }
+
+function Line({ y, size, tilt = 0.03, children }: LineProps) {
   return (
     <Text
       font={handwriting}
@@ -32,8 +38,8 @@ function Line({ y, size, children }: { y: number; size: number; children: string
       color="#3a4468"
       anchorX="center"
       anchorY="middle"
-      position={[0, y, curlAt(y) + 0.006]}
-      rotation={[-Math.atan(slopeAt(y)), 0, 0.03]}
+      position={[0, y, curlAt(y) + 0.009]}
+      rotation={[-Math.atan(slopeAt(y)), 0, tilt]}
     >
       {children}
     </Text>
@@ -48,8 +54,6 @@ export function StickyNote() {
   const narrow = useThree((s) => isNarrow(s.size.width / s.size.height))
   const [x, y] = narrow ? [0.56, -0.55] : [0.73, -0.55]
   const paper = useMemo(() => createCurledPaper(), [])
-  // Un mot de passe long est écrit plus petit pour tenir sur le papier.
-  const size = Math.min(SIZE * 0.26, (SIZE * 1.7) / Math.max(PASSWORD.length, 1))
 
   return (
     <group position={[x, y, faceZ(y) + 0.024]} rotation={[-TILT, 0, -0.07]}>
@@ -57,10 +61,10 @@ export function StickyNote() {
         <meshStandardMaterial color="#e6cf72" roughness={0.9} side={DoubleSide} />
       </mesh>
       <Suspense fallback={null}>
-        <Line y={SIZE * 0.2} size={SIZE * 0.15}>
+        <Line y={SIZE * 0.36} size={SIZE * 0.15}>
           mot de passe :
         </Line>
-        <Line y={SIZE * -0.09} size={size}>
+        <Line y={SIZE * -0.09} size={PASSWORD_SIZE} tilt={PASSWORD_TILT}>
           {PASSWORD}
         </Line>
       </Suspense>
