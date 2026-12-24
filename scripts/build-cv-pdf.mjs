@@ -32,6 +32,8 @@ const html = `<!doctype html>
   ul { margin: 3pt 0 0; padding-left: 14pt; }
   li { break-inside: avoid; }
   .title { font-size: 13pt; color: #b4481f; margin: 2pt 0 8pt; }
+  .contact { margin-bottom: 8pt; }
+  a { color: #0e6a78; }
   article { margin-bottom: 10pt; }
   header { display: flex; justify-content: space-between; break-after: avoid; }
   .subject { font-weight: 600; break-after: avoid; }
@@ -39,6 +41,7 @@ const html = `<!doctype html>
 </style>
 <h1>${esc(cv.name)}</h1>
 <p class="title">${esc(cv.title)} · ${esc(cv.seniority)}</p>
+<p class="contact"><a href="mailto:${cv.contact.email}">${esc(cv.contact.email)}</a> · <a href="tel:${cv.contact.phone}">${esc(cv.contact.phoneLabel)}</a></p>
 <p>${esc(cv.summary)}</p>
 <p><b>Langues :</b> ${cv.languages.map(esc).join(', ')}</p>
 <h2>Expertises</h2>

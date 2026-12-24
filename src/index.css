@@ -1,12 +1,54 @@
-html,
-body,
-#root {
-  height: 100%;
+body {
   margin: 0;
+  background: #0b3a44;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
-body {
+.stage {
+  position: fixed;
+  inset: 0;
   overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: #f6f1e4;
+}
+
+/* Au-dessus de l'interface projetée sur l'écran 3D */
+.skip-intro {
+  position: absolute;
+  z-index: 20;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: rgb(11 42 48 / 0.72);
+  color: #f6f1e4;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.skip-intro:hover {
   background: #0b2a30;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  text-decoration: underline;
+}
+
+.skip-intro:focus-visible {
+  outline: 3px solid #f7d64a;
+  outline-offset: 2px;
 }

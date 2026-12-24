@@ -1,12 +1,15 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Html } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { easing } from 'maath'
 import { PlaneGeometry, type Mesh, type MeshBasicMaterial, type PointLight } from 'three'
+import { prefersReducedMotion } from '../lib/media.ts'
 import { ScreenContent } from '../os/ScreenContent.tsx'
+import { UI_WIDTH } from '../os/uiWidth.ts'
 import { createCrtTexture } from '../lib/textures.ts'
 import { useSession, type Phase } from '../store/session.ts'
-import { SCREEN } from './layout.ts'
+import { Bezel } from './Bezel.tsx'
+import { isNarrow, SCREEN, TILT } from './layout.ts'
 
 /** Luminosité de la dalle pour chaque phase. */
 const GLOW: Record<Phase, number> = {
@@ -17,21 +20,25 @@ const GLOW: Record<Phase, number> = {
   desktop: 0.95,
 }
 
-const BULGE = 0.035
+const BULGE = 0.02
+/** Débord de la dalle derrière le cadre, qui en masque les bords. */
+const OVERLAP = 0.05
 
-/** Largeur en pixels de l'interface affichée sur la dalle (640 × 480). */
-const UI_WIDTH = 640
 /** `Html` compte 400 / distanceFactor pixels par unité de scène. */
-const UI_DISTANCE_FACTOR = (400 * SCREEN.width * 0.98) / UI_WIDTH
+const uiDistanceFactor = (uiWidth: number) => (400 * SCREEN.width * 0.98) / uiWidth
 
 function createBulgedPlane() {
-  // Un peu plus grand que l'ouverture : la façade masque les bords.
-  const geometry = new PlaneGeometry(SCREEN.width + 0.06, SCREEN.height + 0.06, 24, 18)
+  const geometry = new PlaneGeometry(
+    SCREEN.width + OVERLAP,
+    SCREEN.height + OVERLAP,
+    24,
+    18,
+  )
   const position = geometry.attributes.position
   for (let i = 0; i < position.count; i++) {
     const x = (position.getX(i) / SCREEN.width) * 2
     const y = (position.getY(i) / SCREEN.height) * 2
-    position.setZ(i, BULGE * (1 - (x * x + y * y) / 2))
+    position.setZ(i, (-BULGE * (x * x + y * y)) / 2)
   }
   geometry.computeVertexNormals()
   return geometry
@@ -39,6 +46,14 @@ function createBulgedPlane() {
 
 export function Screen() {
   const isOn = useSession((s) => s.phase !== 'off')
+  // Html doit se monter après le canvas, sinon l'interface reste vide quand on
+  // revient de la version simple avec une session déjà ouverte.
+  const [canvasReady, setCanvasReady] = useState(false)
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setCanvasReady(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  const compact = useThree((s) => isNarrow(s.size.width / s.size.height))
   const geometry = useMemo(() => createBulgedPlane(), [])
   const crt = useMemo(() => createCrtTexture(), [])
   const raster = useRef<Mesh>(null!)
@@ -53,12 +68,15 @@ export function Screen() {
     easing.damp(material.current, 'opacity', GLOW[phase] > 0 ? 1 : 0, 0.05, dt)
     easing.damp(light.current, 'intensity', GLOW[phase] * 0.9, 0.3, dt)
     // Très léger scintillement, imperceptible hors de la vision périphérique.
-    const flicker = 1 + Math.sin(state.clock.elapsedTime * 37) * 0.012
+    const flicker = prefersReducedMotion()
+      ? 1
+      : 1 + Math.sin(state.clock.elapsedTime * 37) * 0.012
     material.current.color.set('#a9cfd8').multiplyScalar(light.current.intensity * flicker)
   })
 
   return (
-    <group position={[0, SCREEN.y, SCREEN.z - BULGE]}>
+    <group position={[0, SCREEN.y, SCREEN.z]} rotation-x={-TILT}>
+      <Bezel />
       {/* Verre éteint */}
       <mesh geometry={geometry}>
         <meshStandardMaterial color="#0b1112" roughness={0.18} metalness={0.1} />
@@ -67,14 +85,14 @@ export function Screen() {
       <mesh ref={raster} geometry={geometry} position-z={0.004} scale-y={0.004}>
         <meshBasicMaterial ref={material} map={crt} transparent opacity={0} />
       </mesh>
-      {isOn && (
+      {isOn && canvasReady && (
         <Html
           transform
-          distanceFactor={UI_DISTANCE_FACTOR}
-          position-z={BULGE + 0.006}
+          distanceFactor={uiDistanceFactor(UI_WIDTH[compact ? 'compact' : 'regular'])}
+          position-z={0.004}
           zIndexRange={[10, 0]}
         >
-          <ScreenContent />
+          <ScreenContent compact={compact} />
         </Html>
       )}
       {/* Lueur froide projetée sur la table */}

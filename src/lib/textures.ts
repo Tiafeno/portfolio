@@ -1,14 +1,14 @@
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three'
 
 /** Générateur pseudo-aléatoire à graine : le décor est identique à chaque visite. */
-function seeded(seed: number) {
+export function seeded(seed: number) {
   return () => {
     seed = (seed * 16807) % 2147483647
     return seed / 2147483647
   }
 }
 
-function makeCanvas(width: number, height: number) {
+export function makeCanvas(width: number, height: number) {
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height

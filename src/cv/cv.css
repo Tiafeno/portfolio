@@ -1,0 +1,98 @@
+/* Présentation du CV, commune à l'écran 3D et à la version simple. */
+:root {
+  --ink: #1c2a2e;
+  --paper: #f6f1e4;
+  --teal: #0e6a78;
+  --rust: #b4481f;
+  --pixel: 'VT323', monospace;
+}
+
+:is(.os, .page) :is(h1, h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+.cv-doc h1 {
+  font: 52px/1 var(--pixel);
+}
+
+.cv-doc h2 {
+  margin: 18px 0 6px;
+  color: var(--teal);
+  font: 28px/1 var(--pixel);
+}
+
+.cv-doc > h2:first-child,
+.cv-doc > article:first-child h2 {
+  margin-top: 0;
+}
+
+.cv-doc h3 {
+  margin: 4px 0;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.cv-doc article + article {
+  margin-top: 22px;
+  padding-top: 4px;
+  border-top: 2px dashed var(--ink);
+}
+
+.cv-title {
+  margin: 4px 0 14px !important;
+  color: var(--rust);
+  font-weight: 600;
+}
+
+.cv-lead {
+  font-size: 19px;
+}
+
+.cv-meta {
+  color: var(--rust);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 !important;
+  list-style: none;
+}
+
+.tags li {
+  padding: 1px 9px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  font-size: 15px;
+}
+
+.bullets {
+  padding-left: 20px !important;
+}
+
+.bullets li {
+  margin-top: 4px;
+}
+
+.cv-doc a {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  list-style: none;
+  font-weight: 600;
+}
+
+.credits {
+  margin-top: 24px !important;
+  font-size: 14px;
+}

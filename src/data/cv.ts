@@ -15,6 +15,11 @@ export const cv = {
   seniority: '4 ans d’expérience',
   summary:
     'Développeur Python confirmé avec une expérience diversifiée dans le développement backend, les scripts d’automatisation et la gestion de projets techniques.',
+  contact: {
+    email: 'tiafenofnel@gmail.com',
+    phone: '+261327541733',
+    phoneLabel: '+261 32 75 417 33',
+  },
   languages: ['Français', 'Anglais', 'Malgache'],
   skills: [
     'Ingénierie informatique et DevOps',
@@ -144,3 +149,15 @@ export const cv = {
 }
 
 export const CV_PDF = '/cv-tiafeno-finel.pdf'
+
+/** Adresse de la version simple, sans 3D. */
+export const CV_HASH = '#cv'
+
+/** Mention exigée par la licence du modèle 3D. */
+export const MODEL_CREDIT = {
+  title: 'Macintosh Classic',
+  author: 'Charlie',
+  source: 'https://poly.pizza/m/goeJLARWbs',
+  license: 'CC BY 3.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+}

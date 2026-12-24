@@ -1,0 +1,51 @@
+/* Version simple du CV, sans 3D. */
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 20px clamp(18px, 5vw, 48px) 48px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    17px/1.55 'IBM Plex Sans Variable',
+    system-ui,
+    sans-serif;
+}
+
+.page > * {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.page nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 28px;
+}
+
+.page nav a {
+  padding: 8px 0;
+  color: var(--teal);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 2px;
+}
+
+.page main > section {
+  margin-top: 34px;
+}
+
+.page .cv-doc h2 {
+  font-size: 32px;
+}
+
+@media print {
+  .page nav,
+  .page .credits {
+    display: none;
+  }
+}

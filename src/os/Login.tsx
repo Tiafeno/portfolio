@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { cv } from '../data/cv.ts'
+import { isTouch, prefersReducedMotion } from '../lib/media.ts'
 import { useSession } from '../store/session.ts'
 
 const HINT_AFTER = 2
@@ -14,7 +15,8 @@ export function Login() {
 
   useEffect(() => {
     // preventScroll : le champ vit dans un élément transformé en 3D.
-    input.current?.focus({ preventScroll: true })
+    // Au doigt, on n'ouvre pas le clavier virtuel sans y être invité.
+    if (!isTouch()) input.current?.focus({ preventScroll: true })
   }, [])
 
   function handleSubmit(event: FormEvent) {
@@ -22,7 +24,7 @@ export function Login() {
     if (submitPassword(password)) return
     setPassword('')
     input.current?.focus({ preventScroll: true })
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!prefersReducedMotion()) {
       panel.current?.animate(
         { translate: ['0', '-14px', '12px', '-8px', '5px', '0'] },
         { duration: 380, easing: 'ease-out' },

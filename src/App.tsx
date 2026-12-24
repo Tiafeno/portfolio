@@ -1,18 +1,55 @@
-import { Canvas } from '@react-three/fiber'
-import { FOV } from './scene/layout.ts'
-import { Scene } from './scene/Scene.tsx'
-import { useAutoAdvance } from './store/useAutoAdvance.ts'
+import { Component, lazy, Suspense, useSyncExternalStore, type ReactNode } from 'react'
+import { CvPage } from './cv/CvPage.tsx'
+import { CV_HASH, cv } from './data/cv.ts'
+import { useSession } from './store/session.ts'
+
+const Experience = lazy(() => import('./scene/Experience.tsx'))
+
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
+
+/** Sans WebGL, ou si la 3D échoue, le CV reste accessible. */
+class FallbackToCv extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    return this.state.failed ? <CvPage standalone /> : this.props.children
+  }
+}
 
 export default function App() {
-  useAutoAdvance()
+  const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash)
+  const reading = useSession((s) => s.phase === 'desktop')
+
+  if (hash === CV_HASH) return <CvPage />
 
   return (
-    <Canvas
-      shadows="percentage"
-      dpr={[1, 2]}
-      camera={{ position: [0, 0.35, 5], fov: FOV, near: 0.1, far: 40 }}
-    >
-      <Scene />
-    </Canvas>
+    <FallbackToCv>
+      <main className="stage">
+        <h1 className="visually-hidden">
+          {cv.name}, {cv.title}
+        </h1>
+        {!reading && (
+          <a className="skip-intro" href={CV_HASH}>
+            Voir le CV sans l’intro
+          </a>
+        )}
+        <Suspense
+          fallback={
+            <p className="loading" role="status">
+              Chargement…
+            </p>
+          }
+        >
+          <Experience />
+        </Suspense>
+      </main>
+    </FallbackToCv>
   )
 }

@@ -1,95 +1,21 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { Credits, Education, Experiences, Profile, Skills } from '../cv/sections.tsx'
 import { cv } from '../data/cv.ts'
-
-function Profile() {
-  return (
-    <>
-      <h1>{cv.name}</h1>
-      <p className="cv-title">
-        {cv.title} · {cv.seniority}
-      </p>
-      <p className="cv-lead">{cv.summary}</p>
-      <h2>Langues</h2>
-      <Tags items={cv.languages} />
-    </>
-  )
-}
-
-function Skills() {
-  return (
-    <>
-      <h2>Compétences</h2>
-      <Bullets items={cv.skills} />
-      {cv.technologies.map((group) => (
-        <section key={group.label}>
-          <h2>{group.label}</h2>
-          <Tags items={group.items} />
-        </section>
-      ))}
-    </>
-  )
-}
-
-function Experiences() {
-  return cv.experiences.map((experience) => (
-    <article key={experience.subject}>
-      <h2>{experience.role}</h2>
-      <p className="cv-meta">
-        {experience.duration} · {experience.kind}
-      </p>
-      <h3>{experience.subject}</h3>
-      {experience.context && <p>{experience.context}</p>}
-      <Tags items={experience.stack} />
-      <Bullets items={experience.tasks} />
-    </article>
-  ))
-}
-
-function Education() {
-  return (
-    <>
-      <h2>Formation</h2>
-      <h3>{cv.education.school}</h3>
-      <p>{cv.education.detail}</p>
-      <h2>Certifications</h2>
-      {cv.certifications.map((certification) => (
-        <section key={certification.title}>
-          <h3>{certification.title}</h3>
-          <p className="cv-meta">
-            {certification.issuer} · {certification.year}
-          </p>
-          <Bullets items={certification.topics} />
-        </section>
-      ))}
-    </>
-  )
-}
-
-function Tags({ items }: { items: string[] }) {
-  return (
-    <ul className="tags">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  )
-}
-
-function Bullets({ items }: { items: string[] }) {
-  return (
-    <ul className="bullets">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  )
-}
 
 const TABS: { id: string; label: string; content: ReactNode }[] = [
   { id: 'profil', label: 'Profil', content: <Profile /> },
   { id: 'expertises', label: 'Expertises', content: <Skills /> },
   { id: 'experiences', label: 'Expériences', content: <Experiences /> },
-  { id: 'formation', label: 'Formation', content: <Education /> },
+  {
+    id: 'formation',
+    label: 'Formation',
+    content: (
+      <>
+        <Education />
+        <Credits />
+      </>
+    ),
+  },
 ]
 
 export function CvWindow() {
@@ -133,7 +59,7 @@ export function CvWindow() {
       {/* La clé remet le défilement en haut à chaque changement d'onglet */}
       <div
         key={tab.id}
-        className="cv-panel"
+        className="cv-panel cv-doc"
         role="tabpanel"
         id="cv-panel"
         aria-labelledby={`tab-${tab.id}`}

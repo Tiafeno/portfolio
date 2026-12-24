@@ -1,8 +1,8 @@
 import { useSession } from '../store/session.ts'
-import { CV_PDF } from '../data/cv.ts'
+import { CV_HASH, CV_PDF } from '../data/cv.ts'
 import { CvWindow } from './CvWindow.tsx'
 
-export function Desktop() {
+export function Desktop({ compact }: { compact: boolean }) {
   const logout = useSession((s) => s.logout)
 
   return (
@@ -10,10 +10,11 @@ export function Desktop() {
       <div className="menubar">
         <strong>TF</strong>
         <a href={CV_PDF} download>
-          Télécharger le PDF
+          {compact ? 'PDF' : 'Télécharger le PDF'}
         </a>
+        <a href={CV_HASH}>Plein écran</a>
         <button type="button" onClick={logout}>
-          Fermer la session
+          {compact ? 'Quitter' : 'Fermer la session'}
         </button>
       </div>
       <CvWindow />
