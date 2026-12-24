@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { cv } from '../data/cv.ts'
 import { isTouch, prefersReducedMotion } from '../lib/media.ts'
+import { useFloppy } from '../store/floppy.ts'
 import { leaveFrames } from '../store/gaze.ts'
 import { useSession } from '../store/session.ts'
 
@@ -9,6 +10,7 @@ const HINT_AFTER = 2
 export function Login() {
   const unlocking = useSession((s) => s.phase === 'unlocking')
   const failedAttempts = useSession((s) => s.failedAttempts)
+  const floppyInserted = useFloppy((s) => s.inserted)
   const submitPassword = useSession((s) => s.submitPassword)
   const [password, setPassword] = useState('')
   const input = useRef<HTMLInputElement>(null)
@@ -70,7 +72,9 @@ export function Login() {
               <p id="login-message" className="login-message" role="alert">
                 {failedAttempts >= HINT_AFTER
                   ? 'Indice : lisez le papier jaune'
-                  : failedAttempts > 0 && 'Mot de passe incorrect.'}
+                  : failedAttempts > 0
+                    ? 'Mot de passe incorrect.'
+                    : floppyInserted && 'Disquette « Projets » insérée'}
               </p>
             </>
           )}

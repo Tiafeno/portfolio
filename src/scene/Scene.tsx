@@ -12,6 +12,7 @@ import { CoffeeCup } from './CoffeeCup.tsx'
 import { Computer } from './Computer.tsx'
 import { DeskPapers } from './DeskPapers.tsx'
 import { Effects } from './Effects.tsx'
+import { Floppy } from './Floppy.tsx'
 import { Lamp } from './Lamp.tsx'
 import { Lighting } from './Lighting.tsx'
 import { PhotoFrame } from './PhotoFrame.tsx'
@@ -48,6 +49,7 @@ export function Scene() {
       <Certificate />
       <CoffeeCup />
       <Cactus />
+      <Floppy />
       <Computer />
       <StaticShadows />
       <Effects />

@@ -4,6 +4,7 @@ import { CvPage } from './cv/CvPage.tsx'
 import { COPYRIGHT, CV_HASH, cv } from './data/cv.ts'
 import { Loader } from './Loader.tsx'
 import { hoverFrame, leaveFrames, toggleFrame, useGaze, type FrameName } from './store/gaze.ts'
+import { insertFloppy, useFloppy } from './store/floppy.ts'
 import { loadScene } from './store/loading.ts'
 import { useSession } from './store/session.ts'
 
@@ -38,6 +39,7 @@ export default function App() {
   const reading = useSession((s) => s.phase === 'desktop')
 
   const zoomed = useGaze((s) => s.zoomed)
+  const floppyWanted = useFloppy((s) => s.wanted)
 
   if (hash === CV_HASH) return <CvPage />
 
@@ -64,6 +66,14 @@ export default function App() {
                 {label}
               </button>
             ))}
+            <button
+              type="button"
+              className="visually-hidden"
+              disabled={floppyWanted}
+              onClick={insertFloppy}
+            >
+              Insérer la disquette des projets
+            </button>
           </>
         )}
         <Suspense fallback={null}>

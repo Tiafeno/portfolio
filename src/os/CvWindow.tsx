@@ -1,6 +1,7 @@
-import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Education, Experiences, Profile, Skills } from '../cv/sections.tsx'
 import { cv } from '../data/cv.ts'
+import { useFloppy } from '../store/floppy.ts'
 import { ProjectFinder } from './ProjectFinder.tsx'
 
 type OpenProject = (index: number) => void
@@ -13,8 +14,18 @@ const TABS: { id: string; label: string; content: (openProject: OpenProject) => 
   { id: 'formation', label: 'Formation', content: () => <Education /> },
 ]
 
+const PROJECTS_TAB = TABS.findIndex(({ id }) => id === 'projets')
+
 export function CvWindow({ onOpenProject }: { onOpenProject: OpenProject }) {
-  const [active, setActive] = useState(0)
+  // Disquette dans le lecteur : on arrive directement sur les projets.
+  const [active, setActive] = useState(() => (useFloppy.getState().inserted ? PROJECTS_TAB : 0))
+  useEffect(
+    () =>
+      useFloppy.subscribe(({ inserted }, before) => {
+        if (inserted && !before.inserted) setActive(PROJECTS_TAB)
+      }),
+    [],
+  )
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
   const tab = TABS[active]
 

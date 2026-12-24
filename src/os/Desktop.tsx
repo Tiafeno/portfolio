@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ejectFloppy } from '../store/floppy.ts'
 import { useSession } from '../store/session.ts'
 import { CV_HASH, CV_PDF } from '../data/cv.ts'
 import { About } from './About.tsx'
@@ -44,7 +45,13 @@ export function Desktop() {
             <path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" />
           </svg>
         </a>
-        <button type="button" onClick={logout}>
+        <button
+          type="button"
+          onClick={() => {
+            ejectFloppy()
+            logout()
+          }}
+        >
           Déconnexion
         </button>
       </div>

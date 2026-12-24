@@ -17,6 +17,12 @@ export const SCREEN = { width: 1.147, height: 0.825, y: 0.334, z: COMPUTER_Z + 0
 export const faceZ = (y: number) =>
   COMPUTER_Z + 0.687 - (y - 0.443) * Math.tan(TILT)
 
+/** Fente du lecteur de disquette, mesurée sur le modèle. */
+export const DRIVE = { x: 0.365, y: -0.351, z: COMPUTER_Z + 0.71 }
+
+/** Bord avant du clavier. */
+export const KEYBOARD_FRONT = { z: COMPUTER_Z + 1.78, height: 0.131 }
+
 /** Hauteur de l'œil et inclinaison du regard dans la vue d'ensemble. */
 export const EYE_Y = 0.35
 export const REST_PITCH = -0.08
