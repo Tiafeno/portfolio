@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { easing } from 'maath'
 import { MathUtils, Vector3 } from 'three'
 import { prefersReducedMotion } from '../lib/media.ts'
+import { arrival } from '../store/arrival.ts'
 import { zoomedFrame, type FrameName } from '../store/gaze.ts'
 import { useSession } from '../store/session.ts'
 import {
@@ -19,6 +20,8 @@ import {
 const FRAMES: FrameName[] = ['photo', 'certificate', 'note']
 const MAX_YAW = MathUtils.degToRad(6)
 const MAX_PITCH = MathUtils.degToRad(3)
+/** Recul et hauteur de la caméra au début de l'arrivée. */
+const ARRIVAL = { back: 1.3, up: 0.16 }
 /** Part du mouvement conservée pendant la lecture du CV. */
 const READING_MOTION = 0.15
 const EDGE_MARGIN = MathUtils.degToRad(1)
@@ -104,6 +107,8 @@ export function CameraRig() {
       0,
       'YXZ',
     )
+    camera.position.y += ARRIVAL.up * arrival.distance
+    camera.position.z += ARRIVAL.back * arrival.distance
 
     // Un clic sur un cadre ou sur le sticky note : on s'en approche, face à lui.
     for (const name of FRAMES) {

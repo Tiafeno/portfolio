@@ -25,7 +25,7 @@ const GLOW: Record<Phase, number> = {
 }
 
 /** Puissance de la dalle en tant que source de lumière, à pleine luminosité. */
-const SCREEN_LIGHT = 2.6
+const SCREEN_LIGHT = 3.4
 
 /**
  * Largeur de l'interface sur la dalle : un peu moins que l'ouverture, dont les angles sont
@@ -96,7 +96,7 @@ export function Screen({ glass }: { glass: BufferGeometry }) {
         rotation-y={Math.PI}
         width={SCREEN.width}
         height={SCREEN.height}
-        color="#a8d8e6"
+        color="#86cfe6"
         intensity={0}
       />
     </group>

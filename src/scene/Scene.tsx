@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { BakeShadows } from '@react-three/drei'
-import { useThree } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
+import { advanceArrival } from '../store/arrival.ts'
 import { setSceneReady } from '../store/loading.ts'
 import { useQuality } from '../store/quality.ts'
 import { useAutoAdvance } from '../store/useAutoAdvance.ts'
@@ -29,6 +30,7 @@ function StaticShadows() {
 export function Scene() {
   // Ici plutôt que dans l'application : l'allumage attend que le modèle soit chargé.
   useAutoAdvance()
+  useFrame((_, delta) => advanceArrival(delta))
   useEffect(() => {
     setSceneReady(true)
     return () => setSceneReady(false)

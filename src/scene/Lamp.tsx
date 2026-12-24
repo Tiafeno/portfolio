@@ -1,10 +1,12 @@
-import { useMemo } from 'react'
-import { useThree } from '@react-three/fiber'
-import { DoubleSide, Object3D, SplineCurve, Vector2 } from 'three'
+import { useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { DoubleSide, Object3D, SplineCurve, Vector2, type Light, type MeshStandardMaterial } from 'three'
 import { createShadeGlowTexture } from '../lib/textures.ts'
+import { arrival } from '../store/arrival.ts'
 import { lampX, TABLE_Y } from './layout.ts'
 
 const BULB_Y = 1.45
+const INTENSITY = { shade: 1.25, around: 8.5, below: 13, above: 20 }
 
 /** Profil du pied en céramique, tourné autour de l'axe vertical. */
 const BASE_PROFILE: [number, number][] = [
@@ -28,6 +30,18 @@ export function Lamp() {
     [],
   )
   const glow = useMemo(() => createShadeGlowTexture(), [])
+  const shade = useRef<MeshStandardMaterial>(null!)
+  const around = useRef<Light>(null!)
+  const down = useRef<Light>(null!)
+  const up = useRef<Light>(null!)
+
+  useFrame(() => {
+    shade.current.emissiveIntensity = INTENSITY.shade * arrival.lamp
+    around.current.intensity = INTENSITY.around * arrival.lamp
+    down.current.intensity = INTENSITY.below * arrival.lamp
+    up.current.intensity = INTENSITY.above * arrival.lamp
+  })
+
   const below = useMemo(() => new Object3D(), [])
   const above = useMemo(() => new Object3D(), [])
 
@@ -45,10 +59,11 @@ export function Lamp() {
       <mesh position-y={1.5}>
         <cylinderGeometry args={[0.46, 0.64, 0.8, 64, 1, true]} />
         <meshStandardMaterial
+          ref={shade}
           color="#e9c993"
           emissive="#ffa552"
           emissiveMap={glow}
-          emissiveIntensity={1.15}
+          emissiveIntensity={0}
           roughness={1}
           side={DoubleSide}
         />
@@ -56,8 +71,9 @@ export function Lamp() {
       <group position-y={BULB_Y}>
         {/* Lumière tamisée par le tissu, dans toutes les directions */}
         <pointLight
-          color="#ffcb98"
-          intensity={6}
+          ref={around}
+          color="#ffc084"
+          intensity={0}
           castShadow
           shadow-mapSize={[1024, 1024]}
           shadow-camera-near={0.1}
@@ -69,9 +85,10 @@ export function Lamp() {
         {/* Lumière directe de l'ampoule, par les ouvertures du bas et du haut */}
         <primitive object={below} position={[0, -1, 0]} />
         <spotLight
+          ref={down}
           target={below}
-          color="#ffd3a3"
-          intensity={10}
+          color="#ffcb94"
+          intensity={0}
           angle={1.06}
           penumbra={0.35}
           castShadow
@@ -84,9 +101,10 @@ export function Lamp() {
         />
         <primitive object={above} position={[0, 1, 0]} />
         <spotLight
+          ref={up}
           target={above}
-          color="#ffd3a3"
-          intensity={14}
+          color="#ffc88e"
+          intensity={0}
           angle={0.85}
           penumbra={0.4}
         />

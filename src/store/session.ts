@@ -5,7 +5,8 @@ export type Phase = 'off' | 'boot' | 'login' | 'unlocking' | 'desktop'
 
 /** Phases qui s'enchaînent seules, avec leur durée en millisecondes. */
 export const AUTO_ADVANCE: Partial<Record<Phase, { next: Phase; after: number }>> = {
-  off: { next: 'boot', after: 1000 },
+  // Le temps que la lampe s'allume et que la caméra s'approche.
+  off: { next: 'boot', after: 2400 },
   boot: { next: 'login', after: 3200 },
   unlocking: { next: 'desktop', after: 1400 },
 }
