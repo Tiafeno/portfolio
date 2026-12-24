@@ -1,5 +1,6 @@
 import { BakeShadows } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
+import { useQuality } from '../store/quality.ts'
 import { useAutoAdvance } from '../store/useAutoAdvance.ts'
 import { CameraRig } from './CameraRig.tsx'
 import { CoffeeCup } from './CoffeeCup.tsx'
@@ -12,11 +13,13 @@ import { Room } from './Room.tsx'
 
 /**
  * Les objets et les lampes ne bougent pas : les ombres sont calculées une seule fois,
- * puis à nouveau quand la fenêtre change, car la lampe et le sticky note se déplacent.
+ * puis à nouveau quand la fenêtre change, car la lampe et le sticky note se déplacent,
+ * ou quand l'éclairage est simplifié.
  */
 function StaticShadows() {
   const size = useThree((s) => s.size)
-  return <BakeShadows key={`${size.width}x${size.height}`} />
+  const softLight = useQuality((s) => s.softLight)
+  return <BakeShadows key={`${size.width}x${size.height}-${softLight}`} />
 }
 
 export function Scene() {

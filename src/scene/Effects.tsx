@@ -10,6 +10,7 @@ import {
 } from '@react-three/postprocessing'
 import { useThree } from '@react-three/fiber'
 import { ToneMappingMode } from 'postprocessing'
+import { useQuality } from '../store/quality.ts'
 import { SCREEN } from './layout.ts'
 
 /** Mise au point sur l'écran, où que soit la caméra. */
@@ -20,6 +21,7 @@ const FOCUS_RANGE = 1.6
 const BLUR = 3
 
 export function Effects() {
+  const lens = useQuality((s) => s.lens)
   // Le flou se compte en pixels : il suit la définition pour garder le même aspect partout.
   const pixelHeight = useThree((s) => s.size.height * s.viewport.dpr)
 
@@ -28,19 +30,27 @@ export function Effects() {
     // liseré. Les contours sont lissés à la fin par SMAA.
     <EffectComposer multisampling={0}>
       {/* Assombrit les creux et les points de contact : pieds, touches, papiers */}
-      <N8AO
-        halfRes
-        quality="medium"
-        aoRadius={0.4}
-        distanceFalloff={0.6}
-        intensity={2.6}
-        color="#140a06"
-      />
-      <DepthOfField
-        target={FOCUS}
-        focusRange={FOCUS_RANGE}
-        bokehScale={(BLUR * pixelHeight) / 720}
-      />
+      {lens ? (
+        <N8AO
+          halfRes
+          quality="medium"
+          aoRadius={0.4}
+          distanceFalloff={0.6}
+          intensity={2.6}
+          color="#140a06"
+        />
+      ) : (
+        <></>
+      )}
+      {lens ? (
+        <DepthOfField
+          target={FOCUS}
+          focusRange={FOCUS_RANGE}
+          bokehScale={(BLUR * pixelHeight) / 720}
+        />
+      ) : (
+        <></>
+      )}
       <Bloom mipmapBlur intensity={0.45} luminanceThreshold={0.85} luminanceSmoothing={0.3} />
       <ToneMapping mode={ToneMappingMode.NEUTRAL} />
       <SMAA />

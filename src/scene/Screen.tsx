@@ -8,6 +8,7 @@ import { ScreenContent } from '../os/ScreenContent.tsx'
 import { UI_WIDTH } from '../os/uiWidth.ts'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
 import { createCrtTexture } from '../lib/textures.ts'
+import { useQuality } from '../store/quality.ts'
 import { useSession, type Phase } from '../store/session.ts'
 import { Gasket } from './Gasket.tsx'
 import { isNarrow, SCREEN, TILT } from './layout.ts'
@@ -46,6 +47,7 @@ export function Screen({ glass }: { glass: BufferGeometry }) {
     return () => cancelAnimationFrame(frame)
   }, [])
   const compact = useThree((s) => isNarrow(s.size.width / s.size.height))
+  const softLight = useQuality((s) => s.softLight)
   const crt = useMemo(() => createCrtTexture(), [])
   const raster = useRef<Mesh>(null!)
   const material = useRef<MeshBasicMaterial>(null!)
@@ -89,6 +91,7 @@ export function Screen({ glass }: { glass: BufferGeometry }) {
       {/* La dalle éclaire comme une surface, vers le clavier et la table */}
       <rectAreaLight
         ref={light}
+        visible={softLight}
         position-z={0.05}
         rotation-y={Math.PI}
         width={SCREEN.width}

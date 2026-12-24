@@ -1,36 +1,38 @@
-import { useState } from 'react'
-import { PerformanceMonitor, type PerformanceMonitorApi } from '@react-three/drei'
+import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
+import { lowerQuality, useQuality } from '../store/quality.ts'
+import { useSession } from '../store/session.ts'
 import { FOV } from './layout.ts'
 import { Scene } from './Scene.tsx'
 
-const MIN_DPR = 0.75
-const MAX_DPR = Math.min(window.devicePixelRatio, 2)
+/**
+ * En dessous de 30 images/s, la scène s'allège. Pas plus haut : certains téléphones limitent
+ * eux-mêmes l'affichage à 30 images/s pour économiser la batterie.
+ */
+const fpsBounds = (): [number, number] => [30, Infinity]
 
 /** Point d'entrée de la 3D, chargé à la demande pour garder la version simple légère. */
 export default function Experience() {
-  const [dpr, setDpr] = useState(MAX_DPR)
-
-  const adjustDpr = ({ factor }: PerformanceMonitorApi) =>
-    setDpr(MIN_DPR + (MAX_DPR - MIN_DPR) * factor)
+  const { level, dpr } = useQuality()
+  // Le chargement et l'allumage saccadent même sur une bonne machine : on mesure ensuite.
+  const isSettled = useSession((s) => s.phase !== 'off' && s.phase !== 'boot')
 
   return (
     <Canvas
       shadows="percentage"
       dpr={dpr}
       camera={{ position: [0, 0.35, 5], fov: FOV, near: 0.1, far: 40 }}
+      data-quality={level}
     >
-      {/* Baisse la définition de la 3D, en trois paliers au plus, si la machine peine.
-          L'interface de l'écran, en HTML, reste nette. */}
-      <PerformanceMonitor
-        factor={1}
-        step={0.34}
-        flipflops={3}
-        onIncline={adjustDpr}
-        onDecline={adjustDpr}
-      >
-        <Scene />
-      </PerformanceMonitor>
+      <Scene />
+      {isSettled && (
+        <PerformanceMonitor
+          key={level}
+          iterations={8}
+          bounds={fpsBounds}
+          onDecline={({ fps }) => lowerQuality(fps)}
+        />
+      )}
     </Canvas>
   )
 }
