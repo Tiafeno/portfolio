@@ -125,7 +125,8 @@
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 8px;
-  min-height: 330px;
+  /* Hauteur du formulaire : la fenêtre ne bouge pas quand « Bienvenue ! » le remplace. */
+  min-height: 382px;
   align-content: start;
   padding: 18px 28px 14px;
   font: 34px/1.1 var(--pixel);
@@ -137,13 +138,14 @@
 
 .login-row {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 10px;
   width: 100%;
 }
 
 .login-row input {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   padding: 4px 12px;
   border: 3px solid var(--ink);
   border-radius: 0;
@@ -151,7 +153,7 @@
 }
 
 .login-row button {
-  padding: 4px 18px;
+  padding: 4px 36px;
   border: 3px solid var(--ink);
   background: var(--teal);
   color: var(--paper);
@@ -275,13 +277,18 @@
 }
 
 .os--compact .login-body {
-  min-height: 210px;
+  min-height: 245px;
   padding: 14px 18px 8px;
   font-size: 28px;
 }
 
 .os--compact .login-name {
   font-size: 34px;
+}
+
+.os--compact .login-message {
+  /* L'indice tient sur une ligne. */
+  font-size: 26px;
 }
 
 .os--compact .menubar {
