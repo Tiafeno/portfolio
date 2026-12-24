@@ -1,7 +1,7 @@
 import '@fontsource/vt323/latin.css'
 import '@fontsource-variable/ibm-plex-sans/index.css'
 import { CV_PDF } from '../data/cv.ts'
-import { Credits, Education, Experiences, Profile, Skills } from './sections.tsx'
+import { Credits, Education, Experiences, Profile, Projects, Skills } from './sections.tsx'
 import './cv.css'
 import './page.css'
 
@@ -22,6 +22,9 @@ export function CvPage({ standalone = false }: { standalone?: boolean }) {
         </section>
         <section>
           <Experiences />
+        </section>
+        <section>
+          <Projects />
         </section>
         <section>
           <Education />

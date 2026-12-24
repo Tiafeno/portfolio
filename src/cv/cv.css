@@ -54,6 +54,10 @@
   background: #fff;
 }
 
+.cv-project + .cv-project {
+  margin-top: 16px;
+}
+
 .cv-title {
   margin: 4px 0 10px !important;
   color: var(--rust);

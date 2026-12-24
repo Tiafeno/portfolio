@@ -187,13 +187,14 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 14px;
   height: 36px;
   padding: 0 30px;
   border-bottom: 3px solid var(--ink);
   border-radius: 37px 37px 0 0;
   background: var(--paper);
   font: 23px/1 var(--pixel);
+  white-space: nowrap;
 }
 
 .menubar strong {
@@ -209,13 +210,204 @@
   cursor: pointer;
 }
 
-.menubar button {
+.menubar .menubar-end {
   margin-left: auto;
+}
+
+.menubar svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+.menubar button[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .menubar :is(a, button):hover {
   background: var(--ink);
   color: var(--paper);
+}
+
+.workspace {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.workspace-cv {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Fenêtres ouvertes par-dessus le CV */
+.dialog-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 10px 20px 16px;
+}
+
+.dialog {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.os .dialog:focus-visible {
+  outline: none;
+}
+
+.dialog .titlebar {
+  position: relative;
+}
+
+.close-box {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 0 0 4px var(--paper);
+  cursor: pointer;
+}
+
+.close-box:hover {
+  background: var(--ink);
+}
+
+.os-button {
+  padding: 3px 20px 5px;
+  border: 3px solid var(--ink);
+  background: var(--teal);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.os .os-button {
+  color: var(--paper);
+  font: 25px/1 var(--pixel);
+}
+
+.os-button:hover {
+  background: var(--ink);
+}
+
+/* À propos */
+.about {
+  width: 400px;
+}
+
+.about-body {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 24px;
+  text-align: center;
+}
+
+.about-name {
+  font: 30px/1 var(--pixel);
+}
+
+.about .credits {
+  margin: 8px 0 10px !important;
+}
+
+/* Projets, en icônes comme dans le Finder */
+.pixel-icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+.finder-info {
+  display: flex;
+  justify-content: space-between;
+  margin: -6px 0 14px !important;
+  padding-bottom: 6px !important;
+  border-bottom: 3px double var(--ink);
+  font: 21px/1 var(--pixel);
+}
+
+.finder {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 12px 4px;
+  list-style: none;
+}
+
+.finder button {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.finder button span {
+  padding: 1px 6px 2px;
+  background: #fff;
+  font: 22px/1 var(--pixel);
+  white-space: nowrap;
+}
+
+/* L'élément visé s'inverse, comme une icône sélectionnée. */
+.finder button:is(:hover, :focus-visible) .pixel-icon {
+  filter: invert(1);
+}
+
+.finder button:is(:hover, :focus-visible) span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Fiche d'un projet */
+.project {
+  width: 520px;
+}
+
+.project-body {
+  display: flex;
+  gap: 20px;
+  min-height: 190px;
+  overflow-y: auto;
+  padding: 18px 20px 12px;
+}
+
+.project-body > .pixel-icon {
+  flex: none;
+  width: 80px;
+  height: 80px;
+}
+
+.project-body .cv-meta {
+  margin-bottom: 4px;
+}
+
+.project-body .tags {
+  margin: 10px 0 !important;
+}
+
+.project-nav {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 3px solid var(--ink);
+  font: 25px/1 var(--pixel);
 }
 
 .cv-window {
@@ -311,8 +503,32 @@
 
 .os--compact .tabs button {
   flex: 1 0 auto;
-  padding: 7px 8px;
-  font-size: 21px;
+  padding: 8px 4px;
+  font-size: 20px;
+}
+
+.os--compact .dialog-layer {
+  padding: 4px 10px 12px;
+}
+
+.os--compact .finder {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.os--compact .finder button span {
+  padding-inline: 2px;
+  font-size: 20px;
+}
+
+.os--compact .project-body {
+  gap: 12px;
+  min-height: 0;
+  padding: 12px 14px 8px;
+}
+
+.os--compact .project-body > .pixel-icon {
+  width: 48px;
+  height: 48px;
 }
 
 .os--compact .cv-panel {

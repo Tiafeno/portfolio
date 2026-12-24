@@ -25,7 +25,7 @@ export function ScreenContent({ compact }: { compact: boolean }) {
     <div className={`os ${compact ? 'os--compact' : ''} ${blurred ? 'os--blurred' : ''}`}>
       {phase === 'boot' && <Boot />}
       {(phase === 'login' || phase === 'unlocking') && <Login />}
-      {phase === 'desktop' && <Desktop compact={compact} />}
+      {phase === 'desktop' && <Desktop />}
       <div className="os-scanlines" aria-hidden="true" />
     </div>
   )

@@ -1,24 +1,19 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { Credits, Education, Experiences, Profile, Skills } from '../cv/sections.tsx'
+import { Education, Experiences, Profile, Skills } from '../cv/sections.tsx'
 import { cv } from '../data/cv.ts'
+import { ProjectFinder } from './ProjectFinder.tsx'
 
-const TABS: { id: string; label: string; content: ReactNode }[] = [
-  { id: 'profil', label: 'Profil', content: <Profile /> },
-  { id: 'expertises', label: 'Expertises', content: <Skills /> },
-  { id: 'experiences', label: 'Expériences', content: <Experiences /> },
-  {
-    id: 'formation',
-    label: 'Formation',
-    content: (
-      <>
-        <Education />
-        <Credits />
-      </>
-    ),
-  },
+type OpenProject = (index: number) => void
+
+const TABS: { id: string; label: string; content: (openProject: OpenProject) => ReactNode }[] = [
+  { id: 'profil', label: 'Profil', content: () => <Profile /> },
+  { id: 'expertises', label: 'Expertises', content: () => <Skills /> },
+  { id: 'experiences', label: 'Expériences', content: () => <Experiences /> },
+  { id: 'projets', label: 'Projets', content: (open) => <ProjectFinder onOpen={open} /> },
+  { id: 'formation', label: 'Formation', content: () => <Education /> },
 ]
 
-export function CvWindow() {
+export function CvWindow({ onOpenProject }: { onOpenProject: OpenProject }) {
   const [active, setActive] = useState(0)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
   const tab = TABS[active]
@@ -65,7 +60,7 @@ export function CvWindow() {
         aria-labelledby={`tab-${tab.id}`}
         tabIndex={0}
       >
-        {tab.content}
+        {tab.content(onOpenProject)}
       </div>
     </section>
   )

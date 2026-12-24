@@ -1,4 +1,5 @@
 import { cv, MODEL_CREDIT, PORTRAIT } from '../data/cv.ts'
+import { projects } from '../data/projects.ts'
 
 export function Profile() {
   return (
@@ -51,6 +52,25 @@ export function Experiences() {
       {experience.tasks.length > 0 && <Bullets items={experience.tasks} />}
     </article>
   ))
+}
+
+/** Liste des projets pour la version simple ; l'ordinateur les montre en icônes. */
+export function Projects() {
+  return (
+    <>
+      <h2>Projets</h2>
+      {projects.map(({ name, client, period, description, stack, repository }) => (
+        <section key={name} className="cv-project">
+          <h3>{repository ? <a href={repository}>{name}</a> : name}</h3>
+          <p className="cv-meta">
+            {client} · {period}
+          </p>
+          <p>{description}</p>
+          <Tags items={stack} />
+        </section>
+      ))}
+    </>
+  )
 }
 
 export function Education() {
