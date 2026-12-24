@@ -1,56 +1,57 @@
 import { useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
-import { Mesh, MeshStandardMaterial, type Object3D } from 'three'
-import { TABLE_Y } from './layout.ts'
+import { Euler, Group, Matrix4, Mesh, MeshStandardMaterial, Quaternion, Vector3, type Object3D } from 'three'
+import { COMPUTER_Z, SCREEN, TABLE_Y, TILT } from './layout.ts'
 import { Screen } from './Screen.tsx'
 import { StickyNote } from './StickyNote.tsx'
 
-/** « Macintosh Classic » par Charlie (Poly Pizza), CC BY 3.0 : voir public/models/CREDITS.md. */
-const MODEL = '/models/macintosh-classic.glb'
+/** « Macintosh 128K » par Connor Wassall, CC BY 4.0 : voir public/models/CREDITS.md. */
+const MODEL = '/models/macintosh-128k.glb'
 /** Amène le modèle à 2 unités de haut. */
-const SCALE = 28.57
-/** Image d'origine de l'écran, remplacée par notre propre dalle. */
-const HIDDEN = ['face', 'face_shadow']
+const SCALE = 2.0608
 
-/** Matériaux du creux de l'écran d'origine (le premier sert aussi à la fente de disquette). */
-const RECESS_MATERIALS = ['M_lam_darkgrey', 'M_screen_blue']
-/** En unités du modèle : bas du creux, et recul qui le cache derrière notre dalle. */
-const RECESS_BOTTOM = 0.03
-const RECESS_SHIFT = 0.008
+/** Éclaircit le plastique, un peu terne sous une lumière tamisée. */
+const BRIGHTNESS = 1.3
 
-function pushBackRecess(mesh: Mesh) {
-  const geometry = mesh.geometry.clone()
-  const position = geometry.attributes.position
-  for (let i = 0; i < position.count; i++) {
-    if (position.getY(i) > RECESS_BOTTOM) position.setZ(i, position.getZ(i) - RECESS_SHIFT)
-  }
-  mesh.geometry = geometry
-}
+const SCREEN_FRAME = new Matrix4().compose(
+  new Vector3(0, SCREEN.y, SCREEN.z),
+  new Quaternion().setFromEuler(new Euler(-TILT, 0, 0)),
+  new Vector3(1, 1, 1),
+)
 
+/** Pose le modèle sur la table et en détache la vitre, exprimée dans le repère de l'écran. */
 function prepareModel(source: Object3D) {
-  const model = source.clone()
-  for (const name of HIDDEN) model.getObjectByName(name)?.removeFromParent()
+  const model = new Group()
+  model.add(source.clone())
+  model.position.set(0, TABLE_Y, COMPUTER_Z)
+  // Le modèle d'origine tourne le dos au visiteur.
+  model.rotation.y = Math.PI
+  model.scale.setScalar(SCALE)
+  model.updateMatrixWorld(true)
   model.traverse((object) => {
-    if (!(object instanceof Mesh)) return
     object.castShadow = true
     object.receiveShadow = true
-    if (object.material instanceof MeshStandardMaterial) {
-      object.material.metalness = 0
-      object.material.roughness = 0.6
-      if (RECESS_MATERIALS.includes(object.material.name)) pushBackRecess(object)
-    }
+    if (object instanceof Mesh && object.material instanceof MeshStandardMaterial)
+      object.material.color.setScalar(BRIGHTNESS)
   })
-  return model
+
+  const pane = model.getObjectByName('glass')
+  if (!(pane instanceof Mesh)) throw new Error('Vitre absente du modèle')
+  const glass = pane.geometry
+    .clone()
+    .applyMatrix4(SCREEN_FRAME.clone().invert().multiply(pane.matrixWorld))
+  pane.removeFromParent()
+  return { model, glass }
 }
 
 export function Computer() {
   const { scene } = useGLTF(MODEL, false)
-  const model = useMemo(() => prepareModel(scene), [scene])
+  const { model, glass } = useMemo(() => prepareModel(scene), [scene])
 
   return (
     <group>
-      <primitive object={model} position={[0, TABLE_Y, 0]} scale={SCALE} />
-      <Screen />
+      <primitive object={model} />
+      <Screen glass={glass} />
       <StickyNote />
     </group>
   )

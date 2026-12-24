@@ -2,14 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { easing } from 'maath'
-import { PlaneGeometry, type Mesh, type MeshBasicMaterial, type RectAreaLight } from 'three'
+import type { BufferGeometry, Mesh, MeshBasicMaterial, RectAreaLight } from 'three'
 import { prefersReducedMotion } from '../lib/media.ts'
 import { ScreenContent } from '../os/ScreenContent.tsx'
 import { UI_WIDTH } from '../os/uiWidth.ts'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
 import { createCrtTexture } from '../lib/textures.ts'
 import { useSession, type Phase } from '../store/session.ts'
-import { Bezel } from './Bezel.tsx'
+import { Gasket } from './Gasket.tsx'
 import { isNarrow, SCREEN, TILT } from './layout.ts'
 
 RectAreaLightUniformsLib.init()
@@ -26,31 +26,17 @@ const GLOW: Record<Phase, number> = {
 /** Puissance de la dalle en tant que source de lumière, à pleine luminosité. */
 const SCREEN_LIGHT = 2.6
 
-const BULGE = 0.02
-/** Débord de la dalle derrière le cadre, qui en masque les bords. */
-const OVERLAP = 0.05
+/**
+ * Largeur de l'interface sur la dalle : un peu moins que l'ouverture, dont les angles sont
+ * arrondis. L'image du tube, derrière, va jusqu'aux bords.
+ */
+const UI_SCENE_WIDTH = 1.04
 
 /** `Html` compte 400 / distanceFactor pixels par unité de scène. */
-const uiDistanceFactor = (uiWidth: number) => (400 * SCREEN.width * 0.98) / uiWidth
+const uiDistanceFactor = (uiWidth: number) => (400 * UI_SCENE_WIDTH) / uiWidth
 
-function createBulgedPlane() {
-  const geometry = new PlaneGeometry(
-    SCREEN.width + OVERLAP,
-    SCREEN.height + OVERLAP,
-    24,
-    18,
-  )
-  const position = geometry.attributes.position
-  for (let i = 0; i < position.count; i++) {
-    const x = (position.getX(i) / SCREEN.width) * 2
-    const y = (position.getY(i) / SCREEN.height) * 2
-    position.setZ(i, (-BULGE * (x * x + y * y)) / 2)
-  }
-  geometry.computeVertexNormals()
-  return geometry
-}
-
-export function Screen() {
+/** `glass` est la vitre du modèle, dans le repère de l'écran : l'image épouse son contour. */
+export function Screen({ glass }: { glass: BufferGeometry }) {
   const isOn = useSession((s) => s.phase !== 'off')
   // Html doit se monter après le canvas, sinon l'interface reste vide quand on
   // revient de la version simple avec une session déjà ouverte.
@@ -60,7 +46,6 @@ export function Screen() {
     return () => cancelAnimationFrame(frame)
   }, [])
   const compact = useThree((s) => isNarrow(s.size.width / s.size.height))
-  const geometry = useMemo(() => createBulgedPlane(), [])
   const crt = useMemo(() => createCrtTexture(), [])
   const raster = useRef<Mesh>(null!)
   const material = useRef<MeshBasicMaterial>(null!)
@@ -82,20 +67,20 @@ export function Screen() {
 
   return (
     <group position={[0, SCREEN.y, SCREEN.z]} rotation-x={-TILT}>
-      <Bezel />
+      <Gasket />
       {/* Verre éteint */}
-      <mesh geometry={geometry}>
+      <mesh geometry={glass}>
         <meshStandardMaterial color="#0b1112" roughness={0.18} metalness={0.1} />
       </mesh>
       {/* Image allumée */}
-      <mesh ref={raster} geometry={geometry} position-z={0.004} scale-y={0.004}>
+      <mesh ref={raster} geometry={glass} position-z={0.004} scale-y={0.004}>
         <meshBasicMaterial ref={material} map={crt} transparent opacity={0} />
       </mesh>
       {isOn && canvasReady && (
+        // Dans le plan du bord de la vitre, pour rester calé sur l'ouverture quand on bouge.
         <Html
           transform
           distanceFactor={uiDistanceFactor(UI_WIDTH[compact ? 'compact' : 'regular'])}
-          position-z={0.004}
           zIndexRange={[10, 0]}
         >
           <ScreenContent compact={compact} />

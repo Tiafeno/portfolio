@@ -155,9 +155,9 @@ export const CV_HASH = '#cv'
 
 /** Mention exigée par la licence du modèle 3D. */
 export const MODEL_CREDIT = {
-  title: 'Macintosh Classic',
-  author: 'Charlie',
-  source: 'https://poly.pizza/m/goeJLARWbs',
-  license: 'CC BY 3.0',
-  licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+  title: 'Macintosh 128K',
+  author: 'Connor Wassall',
+  source: 'https://sketchfab.com/3d-models/macintosh-128k-c79a2a52d85a4c359c1944f6c638cf11',
+  license: 'CC BY 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
 }

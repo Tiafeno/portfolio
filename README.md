@@ -12,6 +12,13 @@ npm run lint
 npm run cv:pdf   # régénère le PDF du CV (nécessite Chrome)
 ```
 
+Le serveur de développement utilise le port 5173. Pour en choisir un autre :
+
+```bash
+PORT=3000 npm run dev         # une seule fois
+echo "PORT=3000" >> .env.local  # à chaque lancement, sur cette machine seulement
+```
+
 `three` est fixé en 0.187 : `postprocessing` n'accepte pas encore la 0.188.
 
 - Contenu du CV : `src/data/cv.ts` (relancer `npm run cv:pdf` après une modification).

@@ -24,12 +24,12 @@ const INSIDE: [number, number][] = [
 const toCurve = (points: [number, number][]) =>
   new SplineCurve(points.map(([x, y]) => new Vector2(x, y))).getPoints(20)
 
-/** Tasse de café fumante sur son sous-verre, à droite de l'ordinateur, en retrait de la souris. */
+/** Tasse de café fumante sur son sous-verre, à droite de l'ordinateur, juste derrière le câble de la souris. */
 export function CoffeeCup() {
   const profile = useMemo(() => [...toCurve(OUTSIDE), ...toCurve(INSIDE)], [])
 
   return (
-    <group position={[1.78, TABLE_Y, -0.55]}>
+    <group position={[2.03, TABLE_Y, 0.05]}>
       {/* Sous-verre : liège cerclé de terracotta */}
       <mesh position-y={COASTER_HEIGHT / 2} castShadow receiveShadow>
         <cylinderGeometry args={[0.29, 0.29, COASTER_HEIGHT, 64]} />

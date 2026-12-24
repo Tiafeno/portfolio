@@ -46,7 +46,7 @@ function Line({ y, size, children }: { y: number; size: number; children: string
  */
 export function StickyNote() {
   const narrow = useThree((s) => isNarrow(s.size.width / s.size.height))
-  const [x, y] = narrow ? [0.56, -0.56] : [0.72, -0.56]
+  const [x, y] = narrow ? [0.56, -0.55] : [0.73, -0.55]
   const paper = useMemo(() => createCurledPaper(), [])
   // Un mot de passe long est écrit plus petit pour tenir sur le papier.
   const size = Math.min(SIZE * 0.26, (SIZE * 1.7) / Math.max(PASSWORD.length, 1))

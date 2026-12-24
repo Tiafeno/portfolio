@@ -4,12 +4,17 @@ import { MathUtils } from 'three'
 export const TABLE_Y = -1
 export const WALL_Z = -1.6
 
-/** La façade et l'écran du modèle sont légèrement inclinés vers l'arrière. */
-export const TILT = MathUtils.degToRad(7.75)
-export const SCREEN = { width: 1.1, height: 0.825, y: 0.358, z: 0.612 }
+/** Recul de l'ordinateur sur la table, pour voir le clavier en entier. */
+export const COMPUTER_Z = -0.1
+
+/** La façade du modèle est légèrement inclinée vers l'arrière. */
+export const TILT = MathUtils.degToRad(2.67)
+/** Ouverture du boîtier, mesurée sur le contour de la vitre du modèle. */
+export const SCREEN = { width: 1.147, height: 0.825, y: 0.334, z: COMPUTER_Z + 0.653 }
 
 /** Profondeur de la façade inclinée à une hauteur donnée. */
-export const faceZ = (y: number) => 0.777 - (y + 0.694) * Math.tan(TILT)
+export const faceZ = (y: number) =>
+  COMPUTER_Z + 0.687 - (y - 0.443) * Math.tan(TILT)
 
 export const FOV = 35
 const HALF_FOV_TAN = Math.tan(MathUtils.degToRad(FOV / 2))

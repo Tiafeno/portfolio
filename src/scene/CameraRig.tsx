@@ -7,7 +7,7 @@ import { useSession } from '../store/session.ts'
 import { cameraDistance, halfWidthAt, readingDistance, SCREEN, TILT } from './layout.ts'
 
 const EYE_Y = 0.35
-const REST_PITCH = -0.07
+const REST_PITCH = -0.08
 const MAX_YAW = MathUtils.degToRad(6)
 const MAX_PITCH = MathUtils.degToRad(3)
 /** Part du mouvement conservée pendant la lecture du CV. */

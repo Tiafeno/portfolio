@@ -2,13 +2,15 @@ import { useMemo } from 'react'
 import { ExtrudeGeometry, Path, Shape } from 'three'
 import { SCREEN } from './layout.ts'
 
-const BEVEL = 0.024
+const BEVEL = 0.01
 const THICKNESS = 0.02
-/** Avancée du cadre par rapport au centre de la dalle. */
-const FRONT = 0.036
-/** Recouvre entièrement le cadre anguleux du modèle. */
-const OUTER = { width: 1.25, height: 1.03, radius: 0.05 }
-const OPENING_RADIUS = 0.07
+/** Avancée du joint par rapport au bord de la vitre. */
+const FRONT = 0.02
+/** Débord sur la vitre : juste assez pour couvrir les angles à facettes du modèle. */
+const INSET = 0.011
+const OPENING_RADIUS = 0.11
+/** Partie enfoncée dans le boîtier, invisible. */
+const BURIED = 0.03
 
 function traceRoundedRect(path: Path, width: number, height: number, r: number) {
   const x = width / 2
@@ -24,20 +26,20 @@ function traceRoundedRect(path: Path, width: number, height: number, r: number) 
   path.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5, false)
 }
 
-function createBezel() {
-  // Le biseau élargit le contour et rétrécit l'ouverture : on compense les deux.
+function createGasket() {
   const shape = new Shape()
   traceRoundedRect(
     shape,
-    OUTER.width - BEVEL * 2,
-    OUTER.height - BEVEL * 2,
-    OUTER.radius - BEVEL,
+    SCREEN.width + BURIED * 2,
+    SCREEN.height + BURIED * 2,
+    OPENING_RADIUS,
   )
+  // Le biseau rétrécit l'ouverture : on le compense.
   const opening = new Path()
   traceRoundedRect(
     opening,
-    SCREEN.width + BEVEL * 2,
-    SCREEN.height + BEVEL * 2,
+    SCREEN.width + (BEVEL - INSET) * 2,
+    SCREEN.height + (BEVEL - INSET) * 2,
     OPENING_RADIUS + BEVEL,
   )
   shape.holes.push(opening)
@@ -45,23 +47,18 @@ function createBezel() {
     depth: THICKNESS,
     bevelSize: BEVEL,
     bevelThickness: BEVEL,
-    bevelSegments: 8,
-    curveSegments: 16,
+    bevelSegments: 6,
+    curveSegments: 24,
   })
 }
 
-/** Cadre moulé autour de la dalle, de la couleur du boîtier. */
-export function Bezel() {
-  const geometry = useMemo(() => createBezel(), [])
+/** Joint moulé entre la vitre et le boîtier : il arrondit les angles de l'ouverture. */
+export function Gasket() {
+  const geometry = useMemo(() => createGasket(), [])
 
   return (
-    <mesh
-      geometry={geometry}
-      position-z={FRONT - THICKNESS - BEVEL}
-      castShadow
-      receiveShadow
-    >
-      <meshStandardMaterial color="#c5b9a1" roughness={0.6} />
+    <mesh geometry={geometry} position-z={FRONT - THICKNESS - BEVEL} receiveShadow>
+      <meshStandardMaterial color="#beb49e" roughness={0.6} />
     </mesh>
   )
 }

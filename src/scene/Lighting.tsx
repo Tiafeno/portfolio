@@ -6,7 +6,7 @@ import { Environment, Lightformer } from '@react-three/drei'
  * en s'éloignant. Les ombres étant figées, leur nombre ne coûte qu'au premier calcul.
  */
 const ROOM_LIGHT = {
-  intensity: 58,
+  intensity: 42,
   points: [
     [-3.9, 2.0, 3.7],
     [-3.0, 1.75, 4.4],
@@ -38,7 +38,7 @@ export function Lighting() {
       ))}
 
       {/* Lumière renvoyée par la pièce : elle vient de partout, mais pas à égalité */}
-      <Environment resolution={128} frames={1} environmentIntensity={1.05}>
+      <Environment resolution={128} frames={1} environmentIntensity={0.78}>
         <color attach="background" args={['#1b1a1a']} />
         {/* Plafond éclairé par la lampe */}
         <Lightformer
