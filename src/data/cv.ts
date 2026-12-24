@@ -212,6 +212,8 @@ export const cv = {
   ] satisfies Certification[] as Certification[],
 }
 
+export const COPYRIGHT = `© ${new Date().getFullYear()} ${cv.name}`
+
 /** Portrait tramé, un point par pixel (`scripts/build-portrait.py`). */
 export const PORTRAIT = '/portrait-1bit.png'
 

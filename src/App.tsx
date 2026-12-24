@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useSyncExternalStore, type ReactNode } from 'react'
 import { CornerLinks } from './CornerLinks.tsx'
 import { CvPage } from './cv/CvPage.tsx'
-import { CV_HASH, cv } from './data/cv.ts'
+import { COPYRIGHT, CV_HASH, cv } from './data/cv.ts'
 import { Loader } from './Loader.tsx'
 import { hoverFrame, leaveFrames, toggleFrame, useGaze, type FrameName } from './store/gaze.ts'
 import { loadScene } from './store/loading.ts'
@@ -70,6 +70,7 @@ export default function App() {
           <Experience />
         </Suspense>
         <Loader />
+        <p className="copyright">{COPYRIGHT}</p>
       </main>
     </FallbackToCv>
   )
