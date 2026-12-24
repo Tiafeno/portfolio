@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { DoubleSide, Object3D, SplineCurve, Vector2, type Light, type MeshStandardMaterial } from 'three'
 import { createShadeGlowTexture } from '../lib/textures.ts'
 import { arrival } from '../store/arrival.ts'
+import { Dust } from './Dust.tsx'
 import { lampX, TABLE_Y } from './layout.ts'
 
 const BULB_Y = 1.45
@@ -69,6 +70,7 @@ export function Lamp() {
         />
       </mesh>
       <group position-y={BULB_Y}>
+        <Dust />
         {/* Lumière tamisée par le tissu, dans toutes les directions */}
         <pointLight
           ref={around}

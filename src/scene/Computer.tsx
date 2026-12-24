@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { Euler, Group, Matrix4, Mesh, MeshStandardMaterial, Quaternion, Vector3, type Object3D } from 'three'
 import { assetUrl, MODEL } from '../store/loading.ts'
+import { createKeyboard, useTyping } from './keyboard.ts'
 import { COMPUTER_Z, SCREEN, TABLE_Y, TILT } from './layout.ts'
 import { Screen } from './Screen.tsx'
 import { Stickers } from './Stickers.tsx'
@@ -19,7 +20,10 @@ const SCREEN_FRAME = new Matrix4().compose(
   new Vector3(1, 1, 1),
 )
 
-/** Pose le modèle sur la table et en détache la vitre, exprimée dans le repère de l'écran. */
+/**
+ * Pose le modèle sur la table et en détache la vitre, exprimée dans le repère de l'écran, et les
+ * touches du clavier.
+ */
 function prepareModel(source: Object3D) {
   const model = new Group()
   model.add(source.clone())
@@ -41,12 +45,18 @@ function prepareModel(source: Object3D) {
     .clone()
     .applyMatrix4(SCREEN_FRAME.clone().invert().multiply(pane.matrixWorld))
   pane.removeFromParent()
-  return { model, glass }
+
+  const keys = model.getObjectByName('Keyboard_low')?.getObjectByProperty('type', 'Mesh')
+  if (!(keys instanceof Mesh)) throw new Error('Clavier absent du modèle')
+  // Copie : les touches bougent, le modèle en cache reste intact.
+  keys.geometry = keys.geometry.clone()
+  return { model, glass, keyboard: createKeyboard(keys.geometry) }
 }
 
 export function Computer() {
   const { scene } = useGLTF(assetUrl(MODEL), false)
-  const { model, glass } = useMemo(() => prepareModel(scene), [scene])
+  const { model, glass, keyboard } = useMemo(() => prepareModel(scene), [scene])
+  useTyping(keyboard)
 
   return (
     <group>
