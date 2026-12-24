@@ -1,15 +1,22 @@
-import { cv, MODEL_CREDIT } from '../data/cv.ts'
+import { cv, MODEL_CREDIT, PORTRAIT } from '../data/cv.ts'
 
 export function Profile() {
   return (
     <>
-      <h1>{cv.name}</h1>
-      <p className="cv-title">
-        {cv.title} · {cv.seniority}
-      </p>
-      <p className="cv-lead">{cv.summary}</p>
-      <h2>Contact</h2>
+      <header className="cv-hero">
+        <img src={PORTRAIT} alt={`Portrait de ${cv.name}`} width={144} height={144} />
+        <div>
+          <h1>{cv.name}</h1>
+          <p className="cv-title">
+            {cv.title} · {cv.seniority}
+          </p>
+          <p className="cv-lead">{cv.tagline}</p>
+        </div>
+      </header>
       <ContactLinks />
+      <Tags items={cv.highlights} strong />
+      <h2>Profil</h2>
+      <p>{cv.summary}</p>
       <h2>Langues</h2>
       <Tags items={cv.languages} />
     </>
@@ -71,6 +78,11 @@ function ContactLinks() {
   return (
     <ul className="contact">
       <li>
+        <a className="cv-button" href={`mailto:${email}`}>
+          M’écrire
+        </a>
+      </li>
+      <li>
         <a href={`mailto:${email}`}>{email}</a>
       </li>
       <li>
@@ -90,9 +102,9 @@ export function Credits() {
   )
 }
 
-function Tags({ items }: { items: string[] }) {
+function Tags({ items, strong = false }: { items: string[]; strong?: boolean }) {
   return (
-    <ul className="tags">
+    <ul className={strong ? 'tags tags--strong' : 'tags'}>
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}

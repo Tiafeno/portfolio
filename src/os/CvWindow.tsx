@@ -35,7 +35,7 @@ export function CvWindow() {
   return (
     <section className="window cv-window" aria-label={`CV de ${cv.name}`}>
       <div className="titlebar">
-        <span>CV – {cv.name}</span>
+        <span>Curriculum vitæ</span>
       </div>
       <div className="tabs" role="tablist" onKeyDown={handleKeyDown}>
         {TABS.map(({ id, label }, index) => (

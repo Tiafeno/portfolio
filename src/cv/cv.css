@@ -40,14 +40,29 @@
   border-top: 2px dashed var(--ink);
 }
 
+/* Premier écran : portrait, accroche, contact et technologies clés */
+.cv-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cv-hero img {
+  flex: none;
+  box-sizing: content-box;
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+
 .cv-title {
-  margin: 4px 0 14px !important;
+  margin: 4px 0 10px !important;
   color: var(--rust);
   font-weight: 600;
 }
 
 .cv-lead {
-  font-size: 19px;
+  font-size: 20px;
+  line-height: 1.35;
 }
 
 .cv-meta {
@@ -71,6 +86,13 @@
   font-size: 15px;
 }
 
+/* Pastilles pleines : ce qu'il faut retenir en un coup d'œil */
+.tags--strong li {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
 .bullets {
   padding-left: 20px !important;
 }
@@ -87,9 +109,31 @@
 .contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 22px;
+  align-items: center;
+  gap: 6px 20px;
+  margin: 14px 0 12px !important;
   list-style: none;
   font-weight: 600;
+}
+
+.cv-doc .cv-button {
+  display: block;
+  padding: 5px 18px 7px;
+  border: 3px solid var(--ink);
+  background: var(--teal);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--paper);
+  font: 25px/1 var(--pixel);
+  text-decoration: none;
+}
+
+.cv-doc .cv-button:hover {
+  background: var(--ink);
+}
+
+.cv-doc .cv-button:active {
+  box-shadow: none;
+  translate: 3px 3px;
 }
 
 .credits {

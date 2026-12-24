@@ -320,7 +320,21 @@
 }
 
 .os--compact .cv-doc h1 {
-  font-size: 42px;
+  font-size: 34px;
+}
+
+.os--compact .cv-hero img {
+  width: 84px;
+  height: 84px;
+}
+
+.os--compact .cv-hero {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.os--compact .cv-lead {
+  font-size: 16px;
 }
 
 @keyframes os-on {

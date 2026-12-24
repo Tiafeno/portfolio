@@ -15,6 +15,9 @@ export const cv = {
   seniority: '4 ans d’expérience',
   summary:
     'Développeur Python confirmé avec une expérience diversifiée dans le développement backend, les scripts d’automatisation et la gestion de projets techniques.',
+  /** Accroche et technologies du premier écran. */
+  tagline: 'Je conçois des API, des automatisations et des systèmes de paiement.',
+  highlights: ['Python', 'Flask', 'Laravel', 'Vue', 'PostgreSQL'],
   contact: {
     email: 'tiafenofnel@gmail.com',
     phone: '+261327541733',
@@ -147,6 +150,9 @@ export const cv = {
     },
   ],
 }
+
+/** Portrait tramé, un point par pixel (`scripts/build-portrait.py`). */
+export const PORTRAIT = '/portrait-1bit.png'
 
 export const CV_PDF = '/cv-tiafeno-finel.pdf'
 
