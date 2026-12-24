@@ -5,6 +5,7 @@ import { advanceArrival } from '../store/arrival.ts'
 import { setSceneReady } from '../store/loading.ts'
 import { useQuality } from '../store/quality.ts'
 import { useAutoAdvance } from '../store/useAutoAdvance.ts'
+import { Cactus } from './Cactus.tsx'
 import { CameraRig } from './CameraRig.tsx'
 import { Certificate } from './Certificate.tsx'
 import { CoffeeCup } from './CoffeeCup.tsx'
@@ -46,6 +47,7 @@ export function Scene() {
       <PhotoFrame />
       <Certificate />
       <CoffeeCup />
+      <Cactus />
       <Computer />
       <StaticShadows />
       <Effects />

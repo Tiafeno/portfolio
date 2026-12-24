@@ -46,6 +46,10 @@ export const readingDistance = (aspect: number) =>
 export const lampX = (aspect: number) =>
   -MathUtils.clamp(halfWidthAt(cameraDistance(aspect), aspect), 1.75, 3.8)
 
+/** Cactus, contre le bord droit de la fenêtre mais jamais dans la tasse. */
+export const cactusX = (aspect: number) =>
+  MathUtils.clamp(halfWidthAt(cameraDistance(aspect) + 0.62, aspect) - 0.24, 2.5, 3)
+
 /** Cadre photo : tourné vers le visiteur et un peu penché en arrière. */
 export const PHOTO = {
   size: 0.64,
