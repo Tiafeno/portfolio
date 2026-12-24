@@ -9,8 +9,8 @@
   transition: opacity 1s;
 }
 
-/* Fixe devant la photo */
-.grain--photo {
+/* Fixe devant les cadres */
+.grain--frame {
   opacity: 1;
 }
 

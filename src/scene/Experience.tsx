@@ -1,6 +1,6 @@
 import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
-import { leavePhoto } from '../store/gaze.ts'
+import { leaveFrames } from '../store/gaze.ts'
 import { lowerQuality, useQuality } from '../store/quality.ts'
 import { useSession } from '../store/session.ts'
 import { FilmGrain } from './FilmGrain.tsx'
@@ -28,7 +28,7 @@ export default function Experience() {
         data-quality={level}
         // Coordonnées de la fenêtre : celles des éléments HTML de l'écran fausseraient la visée.
         eventPrefix="client"
-        onPointerMissed={leavePhoto}
+        onPointerMissed={leaveFrames}
       >
         <Scene />
         {isSettled && (

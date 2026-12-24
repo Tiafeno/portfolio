@@ -11,11 +11,11 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { easing } from 'maath'
 import { ToneMappingMode, type DepthOfFieldEffect } from 'postprocessing'
 import { useRef } from 'react'
-import { isPhotoInFocus } from '../store/gaze.ts'
+import { frameInFocus } from '../store/gaze.ts'
 import { useQuality } from '../store/quality.ts'
-import { photoCenter, SCREEN } from './layout.ts'
+import { frameView, SCREEN } from './layout.ts'
 
-/** Mise au point sur l'écran, où que soit la caméra, sauf quand on regarde la photo. */
+/** Mise au point sur l'écran, où que soit la caméra, sauf quand on regarde un cadre. */
 const FOCUS: [number, number, number] = [0, SCREEN.y, SCREEN.z]
 /** Distance à l'écran, devant ou derrière, à partir de laquelle le flou est maximal. */
 const FOCUS_RANGE = 1.6
@@ -30,7 +30,8 @@ export function Effects() {
   const dof = useRef<DepthOfFieldEffect>(null)
   useFrame(({ size }, delta) => {
     if (!dof.current?.target) return
-    const goal = isPhotoInFocus() ? photoCenter(size.width / size.height) : FOCUS
+    const frame = frameInFocus()
+    const goal = frame ? frameView(frame, size.width / size.height).center : FOCUS
     easing.damp3(dof.current.target, goal, 0.2, Math.min(delta, 0.1))
   })
 

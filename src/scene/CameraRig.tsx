@@ -3,36 +3,35 @@ import { useFrame } from '@react-three/fiber'
 import { easing } from 'maath'
 import { MathUtils, Vector3 } from 'three'
 import { prefersReducedMotion } from '../lib/media.ts'
-import { isZoomedOnPhoto } from '../store/gaze.ts'
+import { zoomedFrame, type FrameName } from '../store/gaze.ts'
 import { useSession } from '../store/session.ts'
 import {
   cameraDistance,
+  EYE_Y,
+  frameView,
   halfWidthAt,
-  PHOTO,
-  photoCenter,
-  photoDistance,
   readingDistance,
+  REST_PITCH,
   SCREEN,
   TILT,
 } from './layout.ts'
 
-const EYE_Y = 0.35
-const REST_PITCH = -0.08
+const FRAMES: FrameName[] = ['photo', 'certificate']
 const MAX_YAW = MathUtils.degToRad(6)
 const MAX_PITCH = MathUtils.degToRad(3)
 /** Part du mouvement conservée pendant la lecture du CV. */
 const READING_MOTION = 0.15
 const EDGE_MARGIN = MathUtils.degToRad(1)
 
-/** Place de l'œil face à la photo. */
-function photoViewpoint(aspect: number) {
-  const { yaw, tilt } = PHOTO
+/** Place de l'œil face à un cadre. */
+function viewpoint({ center, yaw, tilt, lift, distance }: ReturnType<typeof frameView>) {
   const outwards = new Vector3(
     Math.sin(yaw) * Math.cos(tilt),
     Math.sin(tilt),
     Math.cos(yaw) * Math.cos(tilt),
   )
-  return photoCenter(aspect).addScaledVector(outwards, photoDistance(aspect))
+  center.y += lift
+  return center.addScaledVector(outwards, distance)
 }
 
 /** Rotation maximale qui laisse l'écran entier dans le cadre. */
@@ -48,7 +47,7 @@ function yawLimit(distance: number, aspect: number) {
  */
 export function CameraRig() {
   const pointer = useRef({ x: 0, y: 0 })
-  const head = useRef({ x: 0, y: 0, focus: 0, photo: 0 })
+  const head = useRef({ x: 0, y: 0, focus: 0, photo: 0, certificate: 0 })
 
   useEffect(() => {
     // Écoute la fenêtre plutôt que le canvas : l'interface HTML de l'écran
@@ -76,18 +75,19 @@ export function CameraRig() {
     const target = useSession.getState().phase === 'desktop' ? 1 : 0
     easing.damp(head.current, 'x', pointer.current.x, 0.35, dt)
     easing.damp(head.current, 'y', pointer.current.y, 0.35, dt)
-    const photoTarget = isZoomedOnPhoto() ? 1 : 0
-    if (prefersReducedMotion()) {
-      head.current.focus = target
-      head.current.photo = photoTarget
-    } else {
-      easing.damp(head.current, 'focus', target, 0.55, dt)
-      easing.damp(head.current, 'photo', photoTarget, 0.45, dt)
+    const still = prefersReducedMotion()
+    if (still) head.current.focus = target
+    else easing.damp(head.current, 'focus', target, 0.55, dt)
+    const zoomed = zoomedFrame()
+    for (const name of FRAMES) {
+      const share = name === zoomed ? 1 : 0
+      if (still) head.current[name] = share
+      else easing.damp(head.current, name, share, 0.45, dt)
     }
 
     // Une fois connecté, on se penche face à la dalle et la tête bouge moins.
-    const { focus, photo } = head.current
-    const motion = MathUtils.lerp(1, READING_MOTION, Math.max(focus, photo))
+    const { focus, photo, certificate } = head.current
+    const motion = MathUtils.lerp(1, READING_MOTION, Math.max(focus, photo, certificate))
     const x = head.current.x * motion
     const y = head.current.y * motion
     const reading = readingDistance(aspect)
@@ -105,10 +105,14 @@ export function CameraRig() {
       'YXZ',
     )
 
-    // Un clic sur la photo : on s'en approche, face à elle.
-    camera.position.lerp(photoViewpoint(aspect), photo)
-    camera.rotation.x = MathUtils.lerp(camera.rotation.x, -PHOTO.tilt + y * MAX_PITCH, photo)
-    camera.rotation.y = MathUtils.lerp(camera.rotation.y, PHOTO.yaw - x * MAX_YAW, photo)
+    // Un clic sur un cadre : on s'en approche, face à lui.
+    for (const name of FRAMES) {
+      const share = head.current[name]
+      const view = frameView(name, aspect)
+      camera.position.lerp(viewpoint(view), share)
+      camera.rotation.x = MathUtils.lerp(camera.rotation.x, -view.tilt + y * MAX_PITCH, share)
+      camera.rotation.y = MathUtils.lerp(camera.rotation.y, view.yaw - x * MAX_YAW, share)
+    }
   })
 
   return null

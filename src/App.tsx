@@ -1,10 +1,15 @@
 import { Component, lazy, Suspense, useSyncExternalStore, type ReactNode } from 'react'
 import { CvPage } from './cv/CvPage.tsx'
 import { CV_HASH, cv } from './data/cv.ts'
-import { togglePhoto, hoverPhoto, leavePhoto, useGaze } from './store/gaze.ts'
+import { hoverFrame, leaveFrames, toggleFrame, useGaze, type FrameName } from './store/gaze.ts'
 import { useSession } from './store/session.ts'
 
 const Experience = lazy(() => import('./scene/Experience.tsx'))
+
+const FRAMES: { name: FrameName; label: string }[] = [
+  { name: 'photo', label: `Regarder la photo de ${cv.name}` },
+  { name: 'certificate', label: 'Regarder le certificat HarvardX' },
+]
 
 function subscribeToHash(onChange: () => void) {
   window.addEventListener('hashchange', onChange)
@@ -43,17 +48,20 @@ export default function App() {
             <a className="skip-intro" href={CV_HASH}>
               Voir le CV sans l’intro
             </a>
-            {/* Équivalent au clavier du clic sur le cadre photo */}
-            <button
-              type="button"
-              className="visually-hidden"
-              aria-pressed={zoomed}
-              onFocus={() => hoverPhoto(true)}
-              onBlur={leavePhoto}
-              onClick={togglePhoto}
-            >
-              Regarder la photo de {cv.name}
-            </button>
+            {/* Équivalents au clavier du clic sur les cadres */}
+            {FRAMES.map(({ name, label }) => (
+              <button
+                key={name}
+                type="button"
+                className="visually-hidden"
+                aria-pressed={zoomed === name}
+                onFocus={() => hoverFrame(name)}
+                onBlur={leaveFrames}
+                onClick={() => toggleFrame(name)}
+              >
+                {label}
+              </button>
+            ))}
           </>
         )}
         <Suspense

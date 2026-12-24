@@ -13,9 +13,9 @@ import './os.css'
 export function ScreenContent({ compact }: { compact: boolean }) {
   const phase = useSession((s) => s.phase)
 
-  const looksAtPhoto = useGaze((s) => s.hovered || s.zoomed) && phase !== 'desktop'
-  // Le flou de la 3D n'atteint pas ce HTML : on l'imite quand la photo est au point.
-  const blurred = useQuality((s) => s.lens) && looksAtPhoto
+  const looksAtFrame = useGaze((s) => Boolean(s.hovered ?? s.zoomed)) && phase !== 'desktop'
+  // Le flou de la 3D n'atteint pas ce HTML : on l'imite quand un cadre est au point.
+  const blurred = useQuality((s) => s.lens) && looksAtFrame
 
   return (
     <div className={`os ${compact ? 'os--compact' : ''} ${blurred ? 'os--blurred' : ''}`}>

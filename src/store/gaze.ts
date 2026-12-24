@@ -1,29 +1,40 @@
 import { create } from 'zustand'
 import { useSession } from './session.ts'
 
-/** Attention portée à la photo : le survol y fait la mise au point, le clic s'en approche. */
-export const useGaze = create(() => ({ hovered: false, zoomed: false }))
+/** Cadres que l'on peut regarder de près. */
+export type FrameName = 'photo' | 'certificate'
 
-/** Devant le CV, la photo est hors champ : on l'ignore. */
+type Gaze = { hovered: FrameName | null; zoomed: FrameName | null }
+
+/** Le survol d'un cadre y fait la mise au point, le clic s'en approche. */
+export const useGaze = create<Gaze>()(() => ({ hovered: null, zoomed: null }))
+
+/** Devant le CV, les cadres sont hors champ : on les ignore. */
 const canLook = () => useSession.getState().phase !== 'desktop'
 
-export function hoverPhoto(hovered: boolean) {
-  if (useGaze.getState().hovered !== hovered) useGaze.setState({ hovered })
+export function hoverFrame(name: FrameName) {
+  if (useGaze.getState().hovered !== name) useGaze.setState({ hovered: name })
 }
 
-export function leavePhoto() {
+/** Ne touche pas au survol si la souris est déjà passée sur l'autre cadre. */
+export function unhoverFrame(name: FrameName) {
+  if (useGaze.getState().hovered === name) useGaze.setState({ hovered: null })
+}
+
+export function leaveFrames() {
   const { hovered, zoomed } = useGaze.getState()
-  if (hovered || zoomed) useGaze.setState({ hovered: false, zoomed: false })
+  if (hovered || zoomed) useGaze.setState({ hovered: null, zoomed: null })
 }
 
-export function togglePhoto() {
-  if (useGaze.getState().zoomed) leavePhoto()
-  else if (canLook()) useGaze.setState({ zoomed: true })
+/** S'approche du cadre, ou revient à la vue d'ensemble si l'on est déjà devant l'un d'eux. */
+export function toggleFrame(name: FrameName) {
+  if (useGaze.getState().zoomed) leaveFrames()
+  else if (canLook()) useGaze.setState({ zoomed: name })
 }
 
-export const isZoomedOnPhoto = () => canLook() && useGaze.getState().zoomed
+export const zoomedFrame = () => (canLook() ? useGaze.getState().zoomed : null)
 
-export function isPhotoInFocus() {
+export function frameInFocus() {
   const { hovered, zoomed } = useGaze.getState()
-  return canLook() && (hovered || zoomed)
+  return canLook() ? (zoomed ?? hovered) : null
 }

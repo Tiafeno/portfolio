@@ -3,6 +3,7 @@ import { useThree } from '@react-three/fiber'
 import { useQuality } from '../store/quality.ts'
 import { useAutoAdvance } from '../store/useAutoAdvance.ts'
 import { CameraRig } from './CameraRig.tsx'
+import { Certificate } from './Certificate.tsx'
 import { CoffeeCup } from './CoffeeCup.tsx'
 import { Computer } from './Computer.tsx'
 import { DeskPapers } from './DeskPapers.tsx'
@@ -14,7 +15,7 @@ import { Room } from './Room.tsx'
 
 /**
  * Les objets et les lampes ne bougent pas : les ombres sont calculées une seule fois,
- * puis à nouveau quand la fenêtre change, car la lampe et le sticky note se déplacent,
+ * puis à nouveau quand la fenêtre change, car la lampe, les cadres et le sticky note se déplacent,
  * ou quand l'éclairage est simplifié.
  */
 function StaticShadows() {
@@ -35,6 +36,7 @@ export function Scene() {
       <Lamp />
       <DeskPapers />
       <PhotoFrame />
+      <Certificate />
       <CoffeeCup />
       <Computer />
       <StaticShadows />

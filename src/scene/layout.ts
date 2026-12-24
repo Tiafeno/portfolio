@@ -1,4 +1,5 @@
 import { MathUtils, Vector3 } from 'three'
+import type { FrameName } from '../store/gaze.ts'
 
 /** Dimensions partagées par la scène et la caméra, calées sur le modèle du Macintosh. */
 export const TABLE_Y = -1
@@ -15,6 +16,10 @@ export const SCREEN = { width: 1.147, height: 0.825, y: 0.334, z: COMPUTER_Z + 0
 /** Profondeur de la façade inclinée à une hauteur donnée. */
 export const faceZ = (y: number) =>
   COMPUTER_Z + 0.687 - (y - 0.443) * Math.tan(TILT)
+
+/** Hauteur de l'œil et inclinaison du regard dans la vue d'ensemble. */
+export const EYE_Y = 0.35
+export const REST_PITCH = -0.08
 
 export const FOV = 35
 const HALF_FOV_TAN = Math.tan(MathUtils.degToRad(FOV / 2))
@@ -51,13 +56,60 @@ export const PHOTO = {
   tilt: 0.1,
 }
 
+/** Certificat accroché au mur ; ses proportions suivent celles de l'image. */
+export const CERTIFICATE = { width: 1.25, height: 0.745, mat: 0.04 }
+
 /** À mi-chemin entre le pied de la lampe et l'ordinateur. */
-export function photoCenter(aspect: number) {
+function photoCenter(aspect: number) {
   const lampEdge = lampX(aspect) + 0.35
   const computerEdge = -0.82
   return new Vector3((lampEdge + computerEdge) / 2, TABLE_Y + PHOTO.height, PHOTO.z)
 }
 
-/** Distance à laquelle le cadre occupe un peu plus de la moitié de la fenêtre. */
-export const photoDistance = (aspect: number) =>
-  PHOTO.size / 2 / HALF_FOV_TAN / Math.min(0.56, 0.8 * aspect)
+/** En haut à droite du mur ; sur une fenêtre étroite, au-dessus de l'ordinateur, à gauche du lien. */
+function certificateCenter(aspect: number) {
+  const z = WALL_Z + 0.022
+  const distance = cameraDistance(aspect) - WALL_Z
+  if (isNarrow(aspect)) {
+    const wallTop =
+      EYE_Y + distance * Math.tan(MathUtils.degToRad(FOV / 2) + REST_PITCH)
+    return new Vector3(-0.45, Math.min(1.6, wallTop - CERTIFICATE.height / 2 - 0.2), z)
+  }
+  // Entre le bord de l'ordinateur, vu devant le mur, et celui de la fenêtre.
+  const x = (1.2 + halfWidthAt(distance, aspect)) / 2
+  return new Vector3(Math.min(x, 2.6), 0.82, z)
+}
+
+/** Distance à laquelle un cadre occupe la part voulue de la fenêtre. */
+const fitDistance = (
+  aspect: number,
+  [width, height]: [number, number],
+  share: { width: number; height: number },
+) =>
+  Math.max(height / share.height, width / (share.width * aspect)) / 2 / HALF_FOV_TAN
+
+/**
+ * Centre et orientation d'un cadre, et distance d'où le regarder de près. `lift` remonte le
+ * regard, pour garder l'applique du certificat dans l'image.
+ */
+export function frameView(name: FrameName, aspect: number) {
+  if (name === 'photo')
+    return {
+      center: photoCenter(aspect),
+      yaw: PHOTO.yaw,
+      tilt: PHOTO.tilt,
+      lift: 0,
+      distance: fitDistance(aspect, [PHOTO.size, PHOTO.size], { width: 0.8, height: 0.56 }),
+    }
+  return {
+    center: certificateCenter(aspect),
+    yaw: 0,
+    tilt: 0,
+    lift: 0.1,
+    // Plus près que la photo : il y a du texte à lire.
+    distance: fitDistance(aspect, [CERTIFICATE.width, CERTIFICATE.height], {
+      width: 0.9,
+      height: 0.66,
+    }),
+  }
+}

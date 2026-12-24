@@ -23,15 +23,15 @@ function createGrainTile() {
 }
 
 /**
- * Grain de pellicule sur toute l'image, devant la photo et devant le CV seulement. En HTML plutôt qu'en postprocessing : il couvre aussi
+ * Grain de pellicule sur toute l'image, devant les cadres et devant le CV seulement. En HTML plutôt qu'en postprocessing : il couvre aussi
  * l'interface de l'écran, et reste aussi fin quand la définition de la 3D baisse.
  */
 export function FilmGrain() {
   const reading = useSession((s) => s.phase === 'desktop')
-  const closeUp = useGaze((s) => s.zoomed)
+  const closeUp = useGaze((s) => s.zoomed !== null)
   const layer = useRef<HTMLDivElement>(null)
   useEffect(() => {
     layer.current!.style.backgroundImage = `url(${createGrainTile()})`
   }, [])
-  return <div ref={layer} className={`grain ${reading ? 'grain--reading' : closeUp ? 'grain--photo' : ''}`} aria-hidden="true" />
+  return <div ref={layer} className={`grain ${reading ? 'grain--reading' : closeUp ? 'grain--frame' : ''}`} aria-hidden="true" />
 }
