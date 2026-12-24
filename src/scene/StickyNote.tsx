@@ -9,9 +9,9 @@ import { faceZ, isNarrow, TILT } from './layout.ts'
 const SIZE = 0.28
 const CURL = 0.055
 
-/** Écrit en biais, en montant : huit caractères tiennent ainsi dans la largeur du papier. */
+/** Écrit en biais, en montant : six caractères tiennent ainsi dans la largeur du papier. */
 const PASSWORD_TILT = MathUtils.degToRad(30)
-const PASSWORD_SIZE = SIZE * 0.225
+const PASSWORD_SIZE = SIZE * 0.29
 
 /** Décollement du papier : nul en haut (bande adhésive), maximal en bas. */
 const curlAt = (y: number) => CURL * Math.pow(0.5 - y / SIZE, 3)
