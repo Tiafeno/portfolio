@@ -1,7 +1,9 @@
 import { useMemo, useRef } from 'react'
+import { Html } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { easing } from 'maath'
 import { PlaneGeometry, type Mesh, type MeshBasicMaterial, type PointLight } from 'three'
+import { ScreenContent } from '../os/ScreenContent.tsx'
 import { createCrtTexture } from '../lib/textures.ts'
 import { useSession, type Phase } from '../store/session.ts'
 import { SCREEN } from './layout.ts'
@@ -17,6 +19,11 @@ const GLOW: Record<Phase, number> = {
 
 const BULGE = 0.035
 
+/** Largeur en pixels de l'interface affichée sur la dalle (640 × 480). */
+const UI_WIDTH = 640
+/** `Html` compte 400 / distanceFactor pixels par unité de scène. */
+const UI_DISTANCE_FACTOR = (400 * SCREEN.width * 0.98) / UI_WIDTH
+
 function createBulgedPlane() {
   // Un peu plus grand que l'ouverture : la façade masque les bords.
   const geometry = new PlaneGeometry(SCREEN.width + 0.06, SCREEN.height + 0.06, 24, 18)
@@ -31,6 +38,7 @@ function createBulgedPlane() {
 }
 
 export function Screen() {
+  const isOn = useSession((s) => s.phase !== 'off')
   const geometry = useMemo(() => createBulgedPlane(), [])
   const crt = useMemo(() => createCrtTexture(), [])
   const raster = useRef<Mesh>(null!)
@@ -59,6 +67,16 @@ export function Screen() {
       <mesh ref={raster} geometry={geometry} position-z={0.004} scale-y={0.004}>
         <meshBasicMaterial ref={material} map={crt} transparent opacity={0} />
       </mesh>
+      {isOn && (
+        <Html
+          transform
+          distanceFactor={UI_DISTANCE_FACTOR}
+          position-z={BULGE + 0.006}
+          zIndexRange={[10, 0]}
+        >
+          <ScreenContent />
+        </Html>
+      )}
       {/* Lueur froide projetée sur la table */}
       <pointLight
         ref={light}

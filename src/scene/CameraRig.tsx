@@ -2,12 +2,15 @@ import { useEffect, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { easing } from 'maath'
 import { MathUtils } from 'three'
-import { cameraDistance, FACE_Z, halfWidthAt, SCREEN } from './layout.ts'
+import { useSession } from '../store/session.ts'
+import { cameraDistance, FACE_Z, halfWidthAt, readingDistance, SCREEN } from './layout.ts'
 
 const EYE_Y = 0.35
 const REST_PITCH = -0.07
 const MAX_YAW = MathUtils.degToRad(6)
 const MAX_PITCH = MathUtils.degToRad(3)
+/** Part du mouvement conservée pendant la lecture du CV. */
+const READING_MOTION = 0.15
 const EDGE_MARGIN = MathUtils.degToRad(1)
 
 /** Rotation maximale qui laisse l'écran entier dans le cadre. */
@@ -20,7 +23,7 @@ function yawLimit(distance: number, aspect: number) {
 /** La caméra suit la souris comme une tête qui tourne : un peu de rotation, un peu de recul. */
 export function CameraRig() {
   const pointer = useRef({ x: 0, y: 0 })
-  const head = useRef({ x: 0, y: 0 })
+  const head = useRef({ x: 0, y: 0, focus: 0 })
 
   useEffect(() => {
     // Écoute la fenêtre plutôt que le canvas : l'interface HTML de l'écran
@@ -46,14 +49,25 @@ export function CameraRig() {
   useFrame(({ camera, size }, delta) => {
     const dt = Math.min(delta, 0.1)
     const aspect = size.width / size.height
-    const distance = cameraDistance(aspect)
+    const reading = useSession.getState().phase === 'desktop'
     easing.damp(head.current, 'x', pointer.current.x, 0.35, dt)
     easing.damp(head.current, 'y', pointer.current.y, 0.35, dt)
+    easing.damp(head.current, 'focus', reading ? 1 : 0, 0.55, dt)
 
-    const { x, y } = head.current
-    camera.position.set(x * 0.12, EYE_Y + y * 0.08, distance)
+    // Une fois connecté, on se penche vers l'écran et la tête bouge moins.
+    const { focus } = head.current
+    const motion = MathUtils.lerp(1, READING_MOTION, focus)
+    const x = head.current.x * motion
+    const y = head.current.y * motion
+    const distance = MathUtils.lerp(cameraDistance(aspect), readingDistance(aspect), focus)
+
+    camera.position.set(
+      x * 0.12,
+      MathUtils.lerp(EYE_Y, SCREEN.y, focus) + y * 0.08,
+      distance,
+    )
     camera.rotation.set(
-      REST_PITCH + y * MAX_PITCH,
+      MathUtils.lerp(REST_PITCH, 0, focus) + y * MAX_PITCH,
       -x * yawLimit(distance, aspect),
       0,
       'YXZ',

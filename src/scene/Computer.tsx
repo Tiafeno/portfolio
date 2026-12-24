@@ -50,7 +50,7 @@ function createFaceplate() {
     depth: PLATE_DEPTH,
     bevelSize: BEVEL,
     bevelThickness: BEVEL,
-    bevelSegments: 4,
+    bevelSegments: 10,
     curveSegments: 10,
   })
 }

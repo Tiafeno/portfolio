@@ -14,3 +14,11 @@ export const halfWidthAt = (distance: number, aspect: number) =>
 /** Recule la caméra sur les fenêtres étroites pour garder l'ordinateur et le sticky note. */
 export const cameraDistance = (aspect: number) =>
   Math.max(5, FACE_Z + 1.15 / (HALF_FOV_TAN * aspect))
+
+/** Distance à laquelle l'écran remplit presque la fenêtre, pour lire le CV. */
+export const readingDistance = (aspect: number) =>
+  SCREEN.z +
+  Math.max(
+    (SCREEN.height * 1.22) / 2 / HALF_FOV_TAN,
+    (SCREEN.width * 1.1) / 2 / (HALF_FOV_TAN * aspect),
+  )

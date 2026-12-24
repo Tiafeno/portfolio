@@ -9,6 +9,10 @@ npm install
 npm run dev      # serveur de développement
 npm run build    # vérification des types et build de production
 npm run lint
+npm run cv:pdf   # régénère le PDF du CV (nécessite Chrome)
 ```
 
 `three` est fixé en 0.187 : `postprocessing` n'accepte pas encore la 0.188.
+
+- Contenu du CV : `src/data/cv.ts` (relancer `npm run cv:pdf` après une modification).
+- Mot de passe du sticky note : `src/config.ts`.
