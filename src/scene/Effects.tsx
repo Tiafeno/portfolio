@@ -3,7 +3,6 @@ import {
   DepthOfField,
   EffectComposer,
   N8AO,
-  Noise,
   SMAA,
   ToneMapping,
   Vignette,
@@ -66,7 +65,6 @@ export function Effects() {
       <ToneMapping mode={ToneMappingMode.NEUTRAL} />
       <SMAA />
       <Vignette offset={0.25} darkness={0.5} />
-      <Noise premultiply opacity={0.2} />
     </EffectComposer>
   )
 }

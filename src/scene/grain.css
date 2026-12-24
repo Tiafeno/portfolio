@@ -1,0 +1,55 @@
+.grain {
+  position: absolute;
+  /* Déborde pour que les décalages de l'animation ne découvrent jamais un bord. */
+  inset: -256px;
+  z-index: 11;
+  pointer-events: none;
+  /* Absent de la vue d'ensemble */
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+/* Fixe devant la photo */
+.grain--photo {
+  opacity: 1;
+}
+
+/* Animé devant l'écran, et plus discret sous le texte du CV */
+.grain--reading {
+  opacity: 0.55;
+  animation: grain 0.8s steps(1) infinite;
+}
+
+/* Une dizaine de positions par seconde, sans ordre apparent. */
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  12.5% {
+    transform: translate(-97px, 61px);
+  }
+  25% {
+    transform: translate(53px, -139px);
+  }
+  37.5% {
+    transform: translate(151px, 83px);
+  }
+  50% {
+    transform: translate(-179px, -41px);
+  }
+  62.5% {
+    transform: translate(29px, 173px);
+  }
+  75% {
+    transform: translate(-71px, -193px);
+  }
+  87.5% {
+    transform: translate(127px, -17px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain--reading {
+    animation: none;
+  }
+}

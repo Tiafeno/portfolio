@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { leavePhoto } from '../store/gaze.ts'
 import { lowerQuality, useQuality } from '../store/quality.ts'
 import { useSession } from '../store/session.ts'
+import { FilmGrain } from './FilmGrain.tsx'
 import { FOV } from './layout.ts'
 import { Scene } from './Scene.tsx'
 
@@ -19,24 +20,27 @@ export default function Experience() {
   const isSettled = useSession((s) => s.phase !== 'off' && s.phase !== 'boot')
 
   return (
-    <Canvas
-      shadows="percentage"
-      dpr={dpr}
-      camera={{ position: [0, 0.35, 5], fov: FOV, near: 0.1, far: 40 }}
-      data-quality={level}
-      // Coordonnées de la fenêtre : celles des éléments HTML de l'écran fausseraient la visée.
-      eventPrefix="client"
-      onPointerMissed={leavePhoto}
-    >
-      <Scene />
-      {isSettled && (
-        <PerformanceMonitor
-          key={level}
-          iterations={8}
-          bounds={fpsBounds}
-          onDecline={({ fps }) => lowerQuality(fps)}
-        />
-      )}
-    </Canvas>
+    <>
+      <Canvas
+        shadows="percentage"
+        dpr={dpr}
+        camera={{ position: [0, 0.35, 5], fov: FOV, near: 0.1, far: 40 }}
+        data-quality={level}
+        // Coordonnées de la fenêtre : celles des éléments HTML de l'écran fausseraient la visée.
+        eventPrefix="client"
+        onPointerMissed={leavePhoto}
+      >
+        <Scene />
+        {isSettled && (
+          <PerformanceMonitor
+            key={level}
+            iterations={8}
+            bounds={fpsBounds}
+            onDecline={({ fps }) => lowerQuality(fps)}
+          />
+        )}
+      </Canvas>
+      <FilmGrain />
+    </>
   )
 }
