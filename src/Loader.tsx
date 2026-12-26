@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { CV_HASH, cv } from './data/cv.ts'
+import { CV_PATH, cv } from './data/cv.ts'
 import { loadingStep, percentLoaded, useLoading } from './store/loading.ts'
 
 /** Au-delà, on propose de lire le CV sans attendre la 3D. */
@@ -49,7 +49,7 @@ export function Loader() {
       <p className="loader-slow" role="status">
         {slow && !done && (
           <>
-            La connexion semble lente. <a href={CV_HASH}>Lire le CV sans attendre</a>
+            La connexion semble lente. <a href={CV_PATH}>Lire le CV sans attendre</a>
           </>
         )}
       </p>

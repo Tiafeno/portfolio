@@ -1,9 +1,5 @@
 import { create } from 'zustand'
-
-/** « Macintosh 128K » par Connor Wassall, CC BY 4.0 : voir public/models/CREDITS.md. */
-export const MODEL = '/models/macintosh-128k.glb'
-export const PHOTO_IMAGE = '/photo.jpg'
-export const CERTIFICATE_IMAGE = '/certificat-harvardx.jpg'
+import { CERTIFICATE_IMAGE, MODEL, PHOTO_IMAGE } from '../data/files.ts'
 
 const ATTEMPTS = 3
 const RETRY_DELAY = 1500

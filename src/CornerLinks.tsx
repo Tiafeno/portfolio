@@ -1,4 +1,4 @@
-import { CV_HASH, SOCIAL } from './data/cv.ts'
+import { CV_PATH, SOCIAL } from './data/cv.ts'
 
 const ICONS = {
   cv: 'M6 2h8.5L20 7.5V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7.5 1.9v4.6h4.6ZM8 12v1.6h8V12Zm0 3v1.6h8V15Zm0 3v1.6h5V18Z',
@@ -9,7 +9,7 @@ const ICONS = {
 }
 
 const LINKS: { icon: keyof typeof ICONS; label: string; href: string; external?: boolean }[] = [
-  { icon: 'cv', label: 'Voir le CV sans l’intro', href: CV_HASH },
+  { icon: 'cv', label: 'Voir le CV sans l’intro', href: CV_PATH },
   { icon: 'linkedin', label: 'LinkedIn', href: SOCIAL.linkedin, external: true },
   { icon: 'github', label: 'GitHub', href: SOCIAL.github, external: true },
 ]

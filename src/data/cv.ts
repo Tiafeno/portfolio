@@ -16,6 +16,7 @@ type Certification = { issuer: string; title: string; year?: number; topics: str
 export const cv = {
   name: 'Tiafeno Finel',
   title: 'Développeur full stack',
+  location: { city: 'Antananarivo', country: 'Madagascar', countryCode: 'MG' },
   seniority: 'près de 10 ans d’expérience',
   summary:
     'Développeur full stack et responsable technique, avec près de 10 ans d’expérience en développement backend, architecture système et DevOps. J’ai travaillé pour les ressources humaines, les transports, la logistique, l’e-commerce et sur des projets d’IA.',
@@ -214,7 +215,10 @@ export const PORTRAIT = '/portrait-1bit.png'
 
 export const CV_PDF = '/cv-tiafeno-finel.pdf'
 
-/** Adresse de la version simple, sans 3D. */
+/** Page du CV en HTML pur, lue par les moteurs de recherche (`cv.html`). */
+export const CV_PATH = '/cv'
+
+/** Version simple ouverte depuis l'ordinateur : la session reste ouverte au retour. */
 export const CV_HASH = '#cv'
 
 export const SOCIAL = {

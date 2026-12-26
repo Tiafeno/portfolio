@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useSyncExternalStore, type ReactNode } from 'react'
 import { CornerLinks } from './CornerLinks.tsx'
 import { CvPage } from './cv/CvPage.tsx'
+import './cv/styles.css'
 import { COPYRIGHT, CV_HASH, cv } from './data/cv.ts'
 import { Loader } from './Loader.tsx'
 import { hoverFrame, leaveFrames, toggleFrame, useGaze, type FrameName } from './store/gaze.ts'
@@ -30,7 +31,7 @@ class FallbackToCv extends Component<{ children: ReactNode }, { failed: boolean 
   }
 
   render() {
-    return this.state.failed ? <CvPage standalone /> : this.props.children
+    return this.state.failed ? <CvPage /> : this.props.children
   }
 }
 
@@ -41,7 +42,7 @@ export default function App() {
   const zoomed = useGaze((s) => s.zoomed)
   const floppyWanted = useFloppy((s) => s.wanted)
 
-  if (hash === CV_HASH) return <CvPage />
+  if (hash === CV_HASH) return <CvPage home="#" />
 
   return (
     <FallbackToCv>
@@ -49,6 +50,7 @@ export default function App() {
         <h1 className="visually-hidden">
           {cv.name}, {cv.title}
         </h1>
+        <p className="visually-hidden">{cv.summary}</p>
         {!reading && (
           <>
             <CornerLinks />

@@ -5,7 +5,7 @@ export function Profile() {
   return (
     <>
       <header className="cv-hero">
-        <img src={PORTRAIT} alt={`Portrait de ${cv.name}`} width={144} height={144} />
+        <img src={PORTRAIT} alt={`Portrait de ${cv.name}, ${cv.title.toLowerCase()}`} width={144} height={144} />
         <div>
           <h1>{cv.name}</h1>
           <p className="cv-title">

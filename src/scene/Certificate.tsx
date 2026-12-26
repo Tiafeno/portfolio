@@ -1,6 +1,7 @@
 import { useThree } from '@react-three/fiber'
 import { Color } from 'three'
-import { assetUrl, CERTIFICATE_IMAGE } from '../store/loading.ts'
+import { CERTIFICATE_IMAGE } from '../data/files.ts'
+import { assetUrl } from '../store/loading.ts'
 import { FrameHotspot } from './FrameHotspot.tsx'
 import { CERTIFICATE, frameView } from './layout.ts'
 import { PictureLight } from './PictureLight.tsx'

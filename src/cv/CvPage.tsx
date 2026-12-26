@@ -1,16 +1,15 @@
-import '@fontsource/vt323/latin.css'
-import '@fontsource-variable/ibm-plex-sans/index.css'
 import { CV_PDF } from '../data/cv.ts'
 import { Credits, Education, Experiences, Profile, Projects, Skills } from './sections.tsx'
-import './cv.css'
-import './page.css'
 
-/** CV en page classique : rapide, lisible sur téléphone et par les lecteurs d'écran. */
-export function CvPage({ standalone = false }: { standalone?: boolean }) {
+/**
+ * CV en page classique : rapide, lisible sur téléphone et par les lecteurs d'écran.
+ * `home` est l'adresse de la version 3D, absente si elle ne fonctionne pas.
+ */
+export function CvPage({ home }: { home?: string }) {
   return (
     <div className="page">
       <nav aria-label="Actions">
-        {!standalone && <a href="#">Voir la version 3D</a>}
+        {home && <a href={home}>Voir la version 3D</a>}
         <a href={CV_PDF} download>
           Télécharger le PDF
         </a>
@@ -30,7 +29,7 @@ export function CvPage({ standalone = false }: { standalone?: boolean }) {
           <Education />
         </section>
       </main>
-      <footer className="cv-doc">{!standalone && <Credits />}</footer>
+      <footer className="cv-doc">{home && <Credits />}</footer>
     </div>
   )
 }

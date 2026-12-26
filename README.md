@@ -22,14 +22,16 @@ echo "PORT=3000" >> .env.local  # à chaque lancement, sur cette machine seuleme
 `three` est fixé en 0.187 : `postprocessing` n'accepte pas encore la 0.188.
 
 - Contenu du CV : `src/data/cv.ts` (relancer `npm run cv:pdf` après une modification).
-- Portrait tramé du CV : `python3 scripts/build-portrait.py` après un changement de `public/photo.jpg`.
+- Portrait tramé du CV : `python3 scripts/build-portrait.py` après un changement de `public/tiafeno-finel.jpg`.
 - Mot de passe du sticky note, tiré au sort à chaque visite : `src/config.ts`.
-- Version simple du CV, sans 3D : `/#cv`.
+- Version simple du CV, sans 3D : `/cv`, écrite en HTML au moment du build pour les moteurs de
+  recherche (`seo.ts`, avec les titres, descriptions, `robots.txt` et `sitemap.xml`).
 - Modèle 3D : voir `public/models/CREDITS.md` (mention de l'auteur obligatoire).
 
 ## Mise en ligne
 
-1. Renseigner `VITE_SITE_URL` dans `.env` : les réseaux sociaux exigent une adresse complète
-   pour l'image d'aperçu (`public/og.jpg`).
+1. Renseigner `VITE_SITE_URL` dans `.env` : c'est l'adresse canonique, celle du sitemap et de
+   l'image d'aperçu (`public/og.jpg`). Elle doit être celle qui s'ouvre sans redirection.
 2. `npm run build`, puis publier le dossier `dist/` à la racine du domaine sur un hébergeur
-   statique (Vercel, Netlify…). Aucune règle de redirection n'est nécessaire.
+   statique (Vercel, Netlify…). `vercel.json` règle le cache et
+   l'adresse `/cv` sans extension.

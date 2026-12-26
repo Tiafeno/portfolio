@@ -11,7 +11,7 @@ PUBLIC = Path(__file__).parent.parent / "public"
 CROP = (118, 0, 312, 194)
 SIZE = 144
 
-photo = Image.open(PUBLIC / "photo.jpg").convert("L").crop(CROP)
+photo = Image.open(PUBLIC / "tiafeno-finel.jpg").convert("L").crop(CROP)
 photo = ImageOps.autocontrast(photo.resize((SIZE, SIZE), Image.LANCZOS), cutoff=2)
 # Tons moyens éclaircis et traits renforcés : le tramage les assombrit et les adoucit.
 photo = photo.point(lambda value: 255 * (value / 255) ** (1 / 1.5))
