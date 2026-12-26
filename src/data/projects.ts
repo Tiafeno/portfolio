@@ -63,36 +63,7 @@ export const projects: Project[] = [
     stack: ['PHP', 'WordPress', 'Keycloak', 'OpenID Connect'],
     repository: `${GITHUB}/wp-keycloak-sync`,
   },
-  {
-    name: 'Freezone',
-    icon: 'computer',
-    client: 'Falicrea',
-    period: '2019',
-    description:
-      'Site de commande de matériel informatique à Madagascar, avec un back-office séparé pour le gérer.',
-    stack: ['WordPress', 'WooCommerce', 'Twig', 'Angular'],
-    repository: `${GITHUB}/FREEZONE`,
-  },
-  {
-    name: 'Orangea',
-    icon: 'palm',
-    client: 'Falicrea',
-    period: '2018 – 2019',
-    description:
-      'Site d’un hôtel de la côte ouest de Nosy Be : thème WordPress créé pour l’établissement.',
-    stack: ['WordPress', 'PHP', 'JavaScript'],
-    repository: `${GITHUB}/wp_orangea`,
-  },
-  {
-    name: 'Managna Immo',
-    icon: 'house',
-    client: 'Falicrea',
-    period: '2018 – 2019',
-    description:
-      'Site d’une agence immobilière de Nosy Be : location et vente de maisons, d’appartements et de terrains.',
-    stack: ['WordPress', 'PHP', 'Twig'],
-    repository: `${GITHUB}/managnasarl`,
-  },
+
   {
     name: 'Virus Remover',
     icon: 'bug',

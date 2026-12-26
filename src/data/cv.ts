@@ -27,7 +27,7 @@ export const cv = {
     phone: '+261327541733',
     phoneLabel: '+261 32 75 417 33',
   },
-  languages: ['Français', 'Anglais', 'Malgache'],
+  languages: ['Français', 'Malgache', 'Anglais', ],
   skills: [
     'Ingénierie informatique et DevOps',
     'Architecture, conception et référence technique',
@@ -42,7 +42,6 @@ export const cv = {
         'Laravel',
         'Symfony',
         'Python',
-        'Django',
         'Flask',
         'Asyncio',
         'Node.js',
@@ -61,7 +60,7 @@ export const cv = {
         'Microsoft Azure',
         'Jenkins',
         'Ansible',
-        'GitHub (CI/CD)',
+        'GitHub Actions (CI/CD)',
         'NGINX',
         'Grafana',
       ],
@@ -109,7 +108,7 @@ export const cv = {
       period: 'Depuis mai 2023',
       kind: 'Ressources humaines',
       subject: 'Plateforme de mise en relation entre employeurs et candidats',
-      stack: ['Laravel', 'Symfony', 'React', 'Next.js', 'Azure', 'Docker', 'Kubernetes', 'OpenAI'],
+      stack: ['Laravel', 'Symfony', 'React', 'Next.js', 'Azure DevOps', 'Docker', 'Jenkins', 'OpenAI', 'Python'],
       tasks: [
         'Conception, développement et maintenance des microservices de la plateforme.',
         'Mise en place de pipelines CI/CD automatisés pour les applications front-end et back-end.',
@@ -183,10 +182,6 @@ export const cv = {
   ] satisfies Experience[] as Experience[],
   education: [
     { school: 'Université d’Antananarivo', detail: 'Mathématiques · 2012 · moins de 3 ans' },
-    {
-      school: 'CNEAGR – Centre National de l’Eau, de l’Assainissement et du Génie Rural',
-      detail: 'Attestation de formation en SIG (QGIS) · 2019',
-    },
   ],
   certifications: [
     {
