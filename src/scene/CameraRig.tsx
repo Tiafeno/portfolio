@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { easing } from 'maath'
 import { MathUtils, Vector3 } from 'three'
 import { prefersReducedMotion } from '../lib/media.ts'
+import { usePointer } from '../lib/usePointer.ts'
 import { arrival } from '../store/arrival.ts'
 import { zoomedFrame, type FrameName } from '../store/gaze.ts'
 import { useSession } from '../store/session.ts'
@@ -49,28 +50,8 @@ function yawLimit(distance: number, aspect: number) {
  * Au doigt, ou si les animations sont réduites, elle reste fixe.
  */
 export function CameraRig() {
-  const pointer = useRef({ x: 0, y: 0 })
+  const pointer = usePointer()
   const head = useRef({ x: 0, y: 0, focus: 0, photo: 0, certificate: 0, note: 0 })
-
-  useEffect(() => {
-    // Écoute la fenêtre plutôt que le canvas : l'interface HTML de l'écran
-    // intercepte les événements du pointeur.
-    const follow = (event: PointerEvent) => {
-      if (event.pointerType === 'touch' || prefersReducedMotion()) return
-      pointer.current.x = (event.clientX / window.innerWidth) * 2 - 1
-      pointer.current.y = 1 - (event.clientY / window.innerHeight) * 2
-    }
-    const recenter = () => {
-      pointer.current.x = 0
-      pointer.current.y = 0
-    }
-    window.addEventListener('pointermove', follow)
-    document.documentElement.addEventListener('pointerleave', recenter)
-    return () => {
-      window.removeEventListener('pointermove', follow)
-      document.documentElement.removeEventListener('pointerleave', recenter)
-    }
-  }, [])
 
   useFrame(({ camera, size }, delta) => {
     const dt = Math.min(delta, 0.1)

@@ -4,6 +4,8 @@ import { Euler, Group, Matrix4, Mesh, MeshStandardMaterial, Quaternion, Vector3,
 import { assetUrl, MODEL } from '../store/loading.ts'
 import { createKeyboard, useTyping } from './keyboard.ts'
 import { COMPUTER_Z, SCREEN, TABLE_Y, TILT } from './layout.ts'
+import { MacMouse } from './MacMouse.tsx'
+import { createMouseRig } from './mouseRig.ts'
 import { Screen } from './Screen.tsx'
 import { Stickers } from './Stickers.tsx'
 import { StickyNote } from './StickyNote.tsx'
@@ -50,17 +52,26 @@ function prepareModel(source: Object3D) {
   if (!(keys instanceof Mesh)) throw new Error('Clavier absent du modèle')
   // Copie : les touches bougent, le modèle en cache reste intact.
   keys.geometry = keys.geometry.clone()
-  return { model, glass, keyboard: createKeyboard(keys.geometry) }
+
+  const mouse = model.getObjectByName('Mouse_low')?.getObjectByProperty('type', 'Mesh')
+  if (!(mouse instanceof Mesh)) throw new Error('Souris absente du modèle')
+  return {
+    model,
+    glass,
+    keyboard: createKeyboard(keys.geometry),
+    mouse: createMouseRig(mouse),
+  }
 }
 
 export function Computer() {
   const { scene } = useGLTF(assetUrl(MODEL), false)
-  const { model, glass, keyboard } = useMemo(() => prepareModel(scene), [scene])
+  const { model, glass, keyboard, mouse } = useMemo(() => prepareModel(scene), [scene])
   useTyping(keyboard)
 
   return (
     <group>
       <primitive object={model} />
+      <MacMouse rig={mouse} />
       <Screen glass={glass} />
       <Stickers />
       <StickyNote />
