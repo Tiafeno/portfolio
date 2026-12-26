@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { easing } from 'maath'
 import type { BufferGeometry, Mesh, MeshBasicMaterial, RectAreaLight } from 'three'
 import { prefersReducedMotion } from '../lib/media.ts'
 import { ScreenContent } from '../os/ScreenContent.tsx'
-import { UI_WIDTH } from '../os/uiWidth.ts'
+import { UI_SIZE } from '../os/uiSize.ts'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
 import { createCrtTexture } from '../lib/textures.ts'
 import { useQuality } from '../store/quality.ts'
 import { useSession, type Phase } from '../store/session.ts'
 import { Gasket } from './Gasket.tsx'
+import { ProjectedHtml } from './ProjectedHtml.tsx'
 import { isNarrow, SCREEN, TILT } from './layout.ts'
 
 RectAreaLightUniformsLib.init()
@@ -33,13 +33,10 @@ const SCREEN_LIGHT = 3.4
  */
 const UI_SCENE_WIDTH = 1.04
 
-/** `Html` compte 400 / distanceFactor pixels par unité de scène. */
-const uiDistanceFactor = (uiWidth: number) => (400 * UI_SCENE_WIDTH) / uiWidth
-
 /** `glass` est la vitre du modèle, dans le repère de l'écran : l'image épouse son contour. */
 export function Screen({ glass }: { glass: BufferGeometry }) {
   const isOn = useSession((s) => s.phase !== 'off')
-  // Html doit se monter après le canvas, sinon l'interface reste vide quand on
+  // L'interface doit se monter après le canvas, sinon l'interface reste vide quand on
   // revient de la version simple avec une session déjà ouverte.
   const [canvasReady, setCanvasReady] = useState(false)
   useEffect(() => {
@@ -80,13 +77,9 @@ export function Screen({ glass }: { glass: BufferGeometry }) {
       </mesh>
       {isOn && canvasReady && (
         // Dans le plan du bord de la vitre, pour rester calé sur l'ouverture quand on bouge.
-        <Html
-          transform
-          distanceFactor={uiDistanceFactor(UI_WIDTH[compact ? 'compact' : 'regular'])}
-          zIndexRange={[10, 0]}
-        >
+        <ProjectedHtml size={UI_SIZE[compact ? 'compact' : 'regular']} sceneWidth={UI_SCENE_WIDTH}>
           <ScreenContent compact={compact} />
-        </Html>
+        </ProjectedHtml>
       )}
       {/* La dalle éclaire comme une surface, vers le clavier et la table */}
       <rectAreaLight
