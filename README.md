@@ -35,3 +35,5 @@ echo "PORT=3000" >> .env.local  # à chaque lancement, sur cette machine seuleme
 2. `npm run build`, puis publier le dossier `dist/` à la racine du domaine sur un hébergeur
    statique (Vercel, Netlify…). `vercel.json` règle le cache et
    l'adresse `/cv` sans extension.
+3. Mesure d'audience (`src/analytics.ts`) : l'activer dans l'onglet Analytics du projet Vercel, puis
+   redéployer. Ailleurs que sur Vercel, elle ne fait rien.
