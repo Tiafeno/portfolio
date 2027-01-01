@@ -22,7 +22,7 @@ export const cv = {
     'Développeur full stack et responsable technique, avec près de 10 ans d’expérience en développement backend, architecture système et DevOps. J’ai travaillé pour les ressources humaines, les transports, la logistique, l’e-commerce et sur des projets d’IA.',
   /** Accroche et technologies du premier écran. */
   tagline: 'Je conçois des microservices, des API et des solutions d’IA, du code au déploiement.',
-  highlights: ['Laravel', 'Python', 'React', 'Docker', 'Azure'],
+  highlights: ['Laravel', 'Python', 'Node', 'React', 'Docker', 'Azure', 'Keycloak', 'DevOps'],
   contact: {
     email: 'tiafenofnel@gmail.com',
     phone: '+261327541733',

@@ -11,7 +11,7 @@ type ProjectWindowProps = {
 
 /** Fiche d'un projet. On passe de l'un à l'autre sans revenir au dossier, aussi aux flèches. */
 export function ProjectWindow({ index, onSelect, onClose }: ProjectWindowProps) {
-  const { name, icon, client, period, description, stack, repository } = projects[index]
+  const { name, icon, client, period, description, stack, repository, url } = projects[index]
   const move = (step: number) => onSelect((index + step + projects.length) % projects.length)
 
   function handleKeyDown(event: KeyboardEvent) {
@@ -37,6 +37,11 @@ export function ProjectWindow({ index, onSelect, onClose }: ProjectWindowProps) 
           {repository && (
             <a href={repository} target="_blank" rel="noopener noreferrer">
               Voir le code sur GitHub
+            </a>
+          )}
+          {url && (
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              Voir le projet en ligne
             </a>
           )}
         </div>

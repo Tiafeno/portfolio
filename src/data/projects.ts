@@ -10,6 +10,8 @@ export type Project = {
   stack: string[]
   /** Dépôt public, s'il y en a un. */
   repository?: string
+  /** Site en ligne du projet, s'il y en a un. */
+  url?: string
 }
 
 const GITHUB = 'https://github.com/Tiafeno'
@@ -17,13 +19,24 @@ const GITHUB = 'https://github.com/Tiafeno'
 /** Réalisations, des plus marquantes aux plus anciennes. */
 export const projects: Project[] = [
   {
-    name: 'Emploi RH',
-    icon: 'people',
-    client: 'INESYS',
-    period: 'depuis 2023',
+    name: 'Campus France',
+    icon: 'institution',
+    client: 'Ambassade de France à Madagascar',
+    period: '2024',
     description:
-      'Plateforme de mise en relation entre employeurs et candidats : microservices, solutions d’IA et déploiements automatisés.',
-    stack: ['Laravel', 'Symfony', 'React', 'Azure', 'Kubernetes', 'OpenAI'],
+      'Plateforme de coopération universitaire et scientifique entre des établissements d’enseignement supérieur à Madagascar et en France, lancée en partenariat avec Campus France Madagascar, l’Ambassade de France à Madagascar et l’Institut français de Madagascar.',
+    stack: ['React', 'PostgreSQL', 'NestJS', 'Redis'],
+    url: 'https://accorduniversitairefrancemadagascar.com/cooperations',
+  },
+  {
+    name: 'Vie Saine',
+    icon: 'heart',
+    client: 'Projet personnel',
+    period: '2025',
+    description:
+        'Une application permet à un LLM (Large Language Model) d\'agir comme un expert en santé et nutrition en lui donnant accès à des outils spécialisés via le protocole MCP.',
+    stack: ['Python', 'FastAPI', 'MCP', 'Redis', 'PostgreSQL', 'Laravel', 'Vue', 'Redis'],
+    url: 'https://viesaine.ovh'
   },
   {
     name: 'Transport',
@@ -41,17 +54,7 @@ export const projects: Project[] = [
     period: '2017 – 2022',
     description:
       'Plateforme e-commerce avec suivi de stock, paiement en ligne et rendez-vous en visioconférence avec un gestionnaire de magasin.',
-    stack: ['Python', 'PHP', 'PrestaShop', 'WebRTC'],
-  },
-  {
-    name: 'Healthy MCP',
-    icon: 'heart',
-    client: 'Projet personnel',
-    period: '2025',
-    description:
-      'Application de conversations sur la santé, reliée à l’IA Claude par le protocole MCP, en temps réel et avec un cache Redis.',
-    stack: ['Python', 'FastAPI', 'MCP', 'Redis', 'PostgreSQL'],
-    repository: `${GITHUB}/mcp-healthy`,
+    stack: ['Python', 'Lumen Framwork', 'WebRTC'],
   },
   {
     name: 'Keycloak Sync',
@@ -62,16 +65,5 @@ export const projects: Project[] = [
       'Connecte WordPress à Keycloak par authentification unique (SSO) et synchronise les utilisateurs à chaque connexion.',
     stack: ['PHP', 'WordPress', 'Keycloak', 'OpenID Connect'],
     repository: `${GITHUB}/wp-keycloak-sync`,
-  },
-
-  {
-    name: 'Virus Remover',
-    icon: 'bug',
-    client: 'Projet personnel',
-    period: '2017',
-    description:
-      'Logiciel Windows qui nettoie les clés USB infectées par le « shortcut virus » et bloque sa réplication.',
-    stack: ['Python', 'Qt'],
-    repository: `${GITHUB}/Remover`,
   },
 ]

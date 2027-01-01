@@ -59,9 +59,9 @@ export function Projects() {
   return (
     <>
       <h2>Projets</h2>
-      {projects.map(({ name, client, period, description, stack, repository }) => (
+      {projects.map(({ name, client, period, description, stack, repository, url }) => (
         <section key={name} className="cv-project">
-          <h3>{repository ? <a href={repository}>{name}</a> : name}</h3>
+          <h3>{repository || url ? <a href={repository ?? url}>{name}</a> : name}</h3>
           <p className="cv-meta">
             {client} · {period}
           </p>
